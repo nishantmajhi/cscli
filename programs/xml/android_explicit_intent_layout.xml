@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Working with intents - first screen: data to send with an explicit intent
+  Layout for java/android_explicit_intent.java.
+  Android Studio: save as app/src/main/res/layout/android_explicit_intent_layout.xml
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/et_intent_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Student name"
+        android:inputType="textPersonName" />
+
+    <EditText
+        android:id="@+id/et_intent_marks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Marks"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btn_intent_open"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Open second activity" />
+
+    <TextView
+        android:id="@+id/tv_intent_reply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" />
+</LinearLayout>

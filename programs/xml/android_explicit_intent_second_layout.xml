@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Working with intents - second screen: shows received data and sends a reply back
+  Layout for java/android_explicit_intent_second.java.
+  Android Studio: save as app/src/main/res/layout/android_explicit_intent_second_layout.xml
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tv_second_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp" />
+
+    <EditText
+        android:id="@+id/et_second_reply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Reply message"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/btn_second_reply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Send reply and go back" />
+</LinearLayout>

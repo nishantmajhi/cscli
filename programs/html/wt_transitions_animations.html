@@ -1,0 +1,36 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - CSS3 transitions, transforms and animations
+  transition on hover, 2D transforms (translate, rotate, scale, skew),
+  @keyframes animations (bounce, spinner, colour cycle) and animation properties.
+  Run: open in a browser and hover the boxes; styles from ../css/wt_transitions_animations.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transitions and Animations</title>
+    <link rel="stylesheet" href="../css/wt_transitions_animations.css">
+</head>
+<body>
+    <h1>Transitions (hover each box)</h1>
+    <div class="row">
+        <div class="box t-color">colour</div>
+        <div class="box t-grow">width</div>
+        <div class="box t-rotate">rotate</div>
+        <div class="box t-scale">scale</div>
+        <div class="box t-skew">skew</div>
+        <div class="box t-move">translate</div>
+    </div>
+    <button class="btn">Hover button</button>
+
+    <h1>Keyframe animations</h1>
+    <div class="row">
+        <div class="ball"></div>
+        <div class="spinner"></div>
+        <div class="box cycle">colour cycle</div>
+        <div class="box pulse">pulse</div>
+    </div>
+    <p class="slide-in">This text slides in once when the page loads.</p>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Parsing XML in JavaScript (DOMParser, AJAX, XPath)
+  Parses an XML string with DOMParser, walks the XML tree with getElementsByTagName
+  and getAttribute, detects parse errors, runs XPath queries with document.evaluate,
+  loads ../xml/wt_catalog.xml with fetch (AJAX) and builds XML with XMLSerializer.
+  Run: from the programs/ folder:  php -S localhost:8000
+       then open http://localhost:8000/html/wt_xml_domparser.html
+       (the string-parsing part also works from file://)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>XML Parsing in JavaScript</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; } td, th { border: 1px solid #888; padding: 4px 8px; }
+        pre { background: #f4f4f4; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>1. Parse an XML string with DOMParser</h1>
+    <div id="out1"></div>
+
+    <h1>2. Malformed XML is detected</h1>
+    <pre id="out2"></pre>
+
+    <h1>3. XPath queries (document.evaluate)</h1>
+    <pre id="out3"></pre>
+
+    <h1>4. Load an XML file with AJAX</h1>
+    <button onclick="loadCatalog()">Load ../xml/wt_catalog.xml</button>
+    <div id="out4"></div>
+
+    <h1>5. Create XML and serialize it</h1>
+    <pre id="out5"></pre>
+
+    <script>
+        const xmlText = `<?xml version="1.0"?>
+<students>
+    <student roll="1"><name>Asha</name><marks>78</marks></student>
+    <student roll="2"><name>Bikash</name><marks>91</marks></student>
+    <student roll="3"><name>Chandra</name><marks>55</marks></student>
+</students>`;
+
+        // ---- 1. DOMParser turns text into an XML Document object ----
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, "application/xml");
+        const students = doc.getElementsByTagName("student");
+        let html = "<table><tr><th>Roll (attribute)</th><th>Name</th><th>Marks</th></tr>";
+        for (const s of students) {
+            html += "<tr><td>" + s.getAttribute("roll") + "</td><td>" +
+                s.getElementsByTagName("name")[0].textContent + "</td><td>" +
+                s.querySelector("marks").textContent + "</td></tr>";
+        }
+        html += "</table><p>Root element: &lt;" + doc.documentElement.nodeName + "&gt;, " +
+                "child elements: " + doc.documentElement.children.length + "</p>";
+        document.getElementById("out1").innerHTML = html;
+
+        // ---- 2. A parse error produces a <parsererror> element instead of throwing ----
+        const bad = parser.parseFromString("<a><b>unclosed</a>", "application/xml");
+        const err = bad.getElementsByTagName("parsererror");
+        document.getElementById("out2").textContent = err.length
+            ? "Not well-formed: " + err[0].textContent.split("\n")[0]
+            : "Well-formed";
+
+        // ---- 3. XPath ----
+        function xpath(expr) {
+            const r = doc.evaluate(expr, doc, null, XPathResult.ANY_TYPE, null);
+            if (r.resultType === XPathResult.NUMBER_TYPE) return r.numberValue;
+            if (r.resultType === XPathResult.STRING_TYPE) return r.stringValue;
+            const items = []; let n;
+            while ((n = r.iterateNext())) items.push(n.textContent);
+            return items.join(", ");
+        }
+        document.getElementById("out3").textContent = [
+            "//student/name                -> " + xpath("//student/name"),
+            "//student[marks>60]/name      -> " + xpath("//student[marks>60]/name"),
+            "//student[@roll='2']/name     -> " + xpath("//student[@roll='2']/name"),
+            "count(//student)              -> " + xpath("count(//student)"),
+            "sum(//marks) div count(//marks) -> " + xpath("sum(//marks) div count(//marks)"),
+            "string(//student[last()]/name) -> " + xpath("string(//student[last()]/name)")
+        ].join("\n");
+
+        // ---- 4. AJAX: fetch the XML file, then parse response text ----
+        async function loadCatalog() {
+            const out = document.getElementById("out4");
+            try {
+                const res = await fetch("../xml/wt_catalog.xml");
+                const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+                let t = "<table><tr><th>Title</th><th>Author</th><th>Price</th></tr>";
+                for (const b of xml.querySelectorAll("book")) {
+                    const authors = [...b.querySelectorAll("author")].map(a => a.textContent).join(", ");
+                    t += `<tr><td>${b.querySelector("title").textContent}</td><td>${authors}</td>` +
+                         `<td>${b.querySelector("price").textContent}</td></tr>`;
+                }
+                out.innerHTML = t + "</table>";
+            } catch (e) {
+                out.textContent = "Could not load the file (" + e.message + "). Serve the folder with php -S.";
+            }
+        }
+
+        // ---- 5. Build a new XML document and turn it back into text ----
+        const newDoc = document.implementation.createDocument(null, "order", null);
+        const item = newDoc.createElement("item");
+        item.setAttribute("sku", "P100");
+        item.textContent = "Keyboard";
+        newDoc.documentElement.appendChild(item);
+        document.getElementById("out5").textContent = new XMLSerializer().serializeToString(newDoc);
+    </script>
+</body>
+</html>

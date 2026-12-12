@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Menu - a ListView whose rows open a context menu on long press
+  Layout for java/android_context_menu.java.
+  Android Studio: save as app/src/main/res/layout/android_context_menu_layout.xml
+-->
+<ListView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/list_contacts"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />

@@ -1,0 +1,451 @@
+=== Introduction to Information Technology
+Laboratory Works:
+After completing this course, students should have practical knowledge of different hardware
+components of computer, operating systems, Word Processors, Spreadsheets, Presentation
+Graphics, Database Management Systems, and Internet and its services.
+=== C Programming
+Laboratory Works:
+This course requires a lot of programming practices. Each topic must be followed by a practical
+session. Some practical sessions include programming to:
+• Create, compile and run simple C programs, handle different data types available in C,
+perform arithmetic operations in C, perform formatted input and output operations,
+perform character input and output operations.
+• Perform logical operations, create decision making programs, create loops to repeat task.
+• Create user-defined functions, create recursive functions, work with automatic, global
+and static variables, create, manipulate arrays and matrices (single and multi-
+dimensional), work with pointes, dynamically allocate de-allocate storage space during
+runtime, manipulate strings (character arrays) using various string handling functions.
+• Create and use structures and files to keep record of students, employees etc.
+=== Digital Logic
+Laboratory Works:
+Students should be able to realize following digital logic circuits as a part of laboratory work.
+• Familiarizations with logic gates
+• Combinatorial Circuits
+• Code Converters
+• Design with Multiplexers
+• Adders and Subtractors
+• Flip-Flops
+• Sequential Circuits
+• Counters
+• Clock Pulse Generator
+=== Physics
+Laboratory Works:
+Students should able to perform at least one experiment from units 1, 2 and 5, 6, 7. The details of
+the experiment will be provided in the manual.
+=== Discrete Structures
+Laboratory Works:
+The laboratory work consists of implementing the algorithms and concepts discussed in the class.
+Student should implement problems with following concepts;
+• Set Operations and Boolean Matrix Operations
+• Primility Testing, Number Theory Algorithms, and Operations on Integers
+• Counting and Some Recursive Algorithms
+• Algorithms for Relations, Graphs
+=== Object Oriented Programming
+Laboratory Works:
+Students should be able to implement the concepts of Object Oriented Programming using C++
+language.
+=== Microprocessor
+Laboratory Works:
+The laboratory work includes Assembly language programming using 8085/8086/8088 trainer
+kit. The programming should include: Arithmetic operation, base conversion, conditional
+branching etc. The lab work list may include following concepts:
+1. Assembly language program using 8085 microprocessor kit.
+2. Use of all types of instructions and addressing modes.
+3. Arrays and the concept of Multiplications and Division operations on Microprocessor.
+4. Assembly language programming, using any types of Assembler, including the different
+functions of Int 10h, and 12h
+=== Statistics I
+Laboratory Works:
+The laboratory work includes using any statistical software such as Microsoft Excel, SPSS,
+STATA etc. whichever convenient using Practical problems to be covered in the Computerized
+Statistics laboratory
+Practical problems
+S. No. Title of the practical problems No. of
+practical
+problems
+Computation of measures of central tendency (ungrouped and grouped data)
+1 Use of an appropriate measure and interpretation of results and computation 1
+of partition Values
+Computation measures of dispersion (ungrouped and grouped data) and
+1
+2 computation of coefficient of variation.
+Measures of skewness and kurtosis using method of moments, Measures of
+3 2
+Skewness using Box and whisker plot.
+Scatter diagram, correlation coefficient (ungrouped data) and interpretation.
+4 1
+Compute manually and check with computer output.
+5 Fitting of lines of regression (Results to be verified with computer output) 1
+Fitting of lines of regression and computation of correlation coefficient,
+6 1
+Mean residual sum of squares, residual plot.
+7 Conditional probability and Bayes theorem 3
+8 Obtaining descriptive statistics of probability distributions 2
+9 Fitting probability distributions in real data (Binomial, Poisson and Normal) 3
+Total number of practical problems 15
+=== Data Structures and Algorithms
+Laboratory Works:
+The laboratory work consists of implementing the algorithms and data structures studied in the
+course. Student should implement at least following concepts;
+• Dynamic memory allocation and deallocation strategies
+• Stack operations and Queue operations
+• Array and Linked List implementation of List
+• Linked List implementation of Stack and Queues
+• Sorting, Searching and Hashing algorithms
+• Binary Search Trees and AVL Tress
+• Graph Representation, Spanning Tree and Shortest Path Algorithms
+=== Numerical Method
+Laboratory Works:
+The laboratory exercise should consist program development and testing of non-linear equations,
+system of linear equations, interpolation, numerical integration and differentation, linear
+algebraic equations, ordinary and partial differential equations.Numerical solutions using C or
+Matlab.
+=== Computer Architecture
+Laboratory Works:
+The laboratory work includes implementing and simulating the algorithms, studied in the course,
+by using high level languages like C or VHDL. The laboratory works should include at least
+following concepts;
+• Simulate features like overflow, data representation by using VHDL
+• Simulate design of different units by using VHDL
+• Simulate pipelining by using VHDL
+• Implement algorithms for computer arithmetic using high level language like C or C++
+=== Computer Graphics
+Laboratory Works:
+The laboratory course consists of implementing following algorithms using high level languages
+and OpenGL.
+1. DDA Line Algorithm
+2. Bresenham’s line drawing algorithm
+3. Mid Point Circle Algorithm
+4. Mid Point Ellipse Algorithm
+5. Basic transformation on 2D including Translation, Rotation and Scaling
+6. Simple 3D Object with basic transformations including Translation, Rotation and
+Scaling
+31
+7. Clipping
+8. Hidden surface removal
+9. Basic Drawing Techniques in OpenGL
+=== Statistics II
+Laboratory Works:
+The laboratory work includes implementing concepts of statistics using statistical software tools
+such as SPSS, STATA etc.
+S. No. Practical problems No. of
+practical
+problems
+Sampling distribution, random number generation, and computation of 1
+1
+sample size
+2 Methods of estimation (including interval estimation) 1
+3 Parametric tests (covering most of the tests) 3
+4 Non-parametric test(covering most of the tests) 3
+5 Partial correlation 1
+6 Multiple regression 1
+7 Design of Experiments 3
+Stochastic process 2
+Total number of practical problems 15
+=== Theory of Computation
+Laboratory Works:
+The laboratory work consists of design and implementation of finite state machines like DFA,
+NFA, PDA, and Turing Machine. Students are highly recommended to construct Tokenizers/
+Lexers over/for some language. Students are advised to use regex and Perl (for using regular
+expressions), or any other higher level language for the laboratory works.
+=== Computer Networks
+Laboratory Works:
+The lab activities under this subject should accommodate at least the following;
+1. Understanding of Network equipment, wiring in details
+2. OS (Ubuntu/CentOS/Windows) installation, practice on basic Networking commands
+40
+(ifconfig/ipconfig, tcpdump, netstat, dnsip, hostname, route...)
+3. Overview of IP Addressing and sub-netting, static ip setting on Linux/windows machine,
+testing
+4. Introduction to Packet Tracer, creating of a LAN and connectivity test in the LAN,
+creation of VLAN and VLAN trunking.
+5. Basic Router Configuration, Static Routing Implementation
+6. Implementation of Dynamic/interior/exterior routing (RIP, OSPF, BGP)
+7. Firewall Implementation, Router Access Control List (ACL)
+8. Packet capture and header analysis by wire-shark (TCP,UDP,IP)
+9. DNS, Web, FTP server configuration (shall use packet tracer, GNS3)
+10. Case Study: Network Operation Center Visit (ISP, Telecom, University Network)
+11. LAB Exam, Report and VIVA
+=== Operating Systems
+Laboratory Works:
+The laboratory work includes solving problems in operating system. The lab work should include
+at least;
+• Learn basic Linux Commands
+• Create process, threads and implement IPC techniques
+• Simulate process Scheduling algorithms and deadlock detection algorithms
+• Simulate page replacement algorithms
+• Simulate free space management techniques and disk scheduling algorithms.
+43
+=== Database Management System
+Laboratory Works:
+The laboratory work includes writing database programs to create and query databases using
+basic and advanced features of structured query language (SQL).
+=== Artificial Intelligence
+Laboratory Works:
+The laboratory work consists of design and implementation of intelligent agents and expert
+systems, searching techniques, knowledge representation systems and machine learning
+techniques. Students are also advised to implement Neural Networks, Genetic Algorithms for
+solving practical problems of AI. Students are advised to use LISP, PROLOG, or any other high
+level language.
+=== Design and Analysis of Algorithms
+Laboratory Work:
+This course can be learnt in effective way only if we give focus is given in practical aspects of
+algorithms and techniques discussed in class. Therefore student should be able to implement the
+algorithms and analyze their behavior. Students should:
+ Implement comparison sorting algorithms and perform their empirical analysis.
+ Implement divide-and-conquer sorting algorithms and perform their empirical analysis.
+ Implement algorithms for order statistics and perform their empirical analysis.
+ Implement algorithms by using Greedy, DP and backtracking paradigm
+ Implement NP-complete problems and realize their hardness.
+=== System Analysis and Design
+Laboratory / Project Work: In the practical session, students will learn to use project
+management, CASE, and modeling tools. They also prepare a project report that includes at least
+analysis, design, and implementation phases of system analysis and design. The project can be done
+in groups with at most four members in each group using any suitable database, programming, and
+interfacing technologies.
+=== Cryptography
+Laboratory Works:
+The laboratory work includes implementing and simulating the concepts of cryptographic
+algorithms, hash functions, digital signatures, network security protocols and malicious logic.
+Students are free to use any of the language and platform as per the skills.
+=== Simulation and Modeling
+Laboratory Work:
+Practical should include the simulation of some real time systems (continuous and discrete event
+systems), Queuing Systems, Random Number generations as well as study of Simulation Tools and
+Language
+=== Web Technology
+Laboratory Works:
+The laboratory work includes creating web pages and applications with using HTML, CSS,
+JavaScript, XML, and PHP. Students have to prepare a web based application, using above
+mentioned technologies, as a project work.
+=== Multimedia Computing
+Laboratory Work: The laboratory work includes writing programs of different concepts of
+multimedia computing.
+60
+=== Wireless Networking
+Laboratory Works:
+1. Implement DSSS, Channel coding, line coding in MATLAB or equiv. tool
+2. Analyze performance of WiMAX/WiFi network using NetSim or equiv. tool.
+3. Develop QPSK detector and understand the relation between BER and SNR.
+4. Implement various pulse shaping filers implemented in wireless communication.
+5. Implement wireless routing protocol: DSDV & AODV
+6. Create IPv6 based (Ad-hoc & Infrastructure) wireless network environment and evaluate
+connectivity, delay, latency, throughput etc.
+7. Understand Contiki OS and implement IoT/WSN
+=== Image Processing
+Laboratory Work: Students are required to develop programs in related topics using MatLab or
+suitable programming language.
+=== Knowledge Management
+Laboratory Works:
+Upon completion of the course, the student should be able to:
+ Use the knowledge management tools.
+ Develop knowledge management Applications.
+ Design and develop enterprise applications.
+66
+=== Microprocessor Based Design
+Laboratory works:
+Programming and Application development around 8051, Interfacing to ADC, DAC, and Sensors
+=== Software Engineering
+Laboratory / Project Work:
+Students should prepare a project report along with software product using different concepts
+of software engineering. The project can be done in groups with at most four members in
+each group using any suitable database, programming, interfacing technologies, and project
+management concepts.
+=== Compiler Design and Construction
+Laboratory Works:
+The laboratory work develops practical knowledge on different concepts of compiler design.
+Students should
+ Create a project by using lexical analyzer generator or any high level language
+ Create a parser by using parser generator or any high level language
+ Write programs for intermediate code generation and machine code generation
+ Create front end of a compiler and using general purpose programming languages
+=== E-Governance
+Laboratory Work:
+The laboratory work includes implementing e-governance models and systems using suitable
+platform.
+=== NET Centric Computing
+Laboratory works:
+The laboratory work includes writing programs covering most of the concepts of above units
+using C# and .NET core SDK (3.0 or above)
+=== Applied Logic
+Laboratory Works:
+The laboratory work includes realizing representation techniques and makes proper
+inferences. Student should be able to
+• Represent complex argumentative Passages by using Symbolic Logic
+• Generate proper reasoning and inferences to reach to the conclusion
+=== E-Commerce
+Laboratory Works:
+The laboratory work includes developing E-commerce applications. The students are highly
+encouraged to use server side and client side scripting for developing the applications with
+categories, shopping carts, payment gateways. Students can also use open source ecommerce
+CMS frameworks and configure them to simulate e-commerce systems. The laboratory work
+for e-comerce optimization includes SEO tools like Google Analytics, Facebook Analytics,
+Twitter Analytics etc. Students can also implement basic recommendation system in the e-
+commerce systems.
+=== Automation and Robotics
+Laboratory Works:
+The laboratory work should be focused on implementation of sensors, design of control
+systems. It should also deal with developing programs related Robot design and control using
+python.
+86
+=== Neural Networks
+Laboratory works:
+Practical should be focused on Single Layer Perceptron, Multilayer Perceptron, Supervised
+Learning, Unsupervised Learning, Recurrent Neural Network, Linear Prediction and Pattern
+Classification
+=== Computer Hardware Design
+Laboratory Works:
+The practical work should focus on use of hardware design language and programming. It
+should also focus on x86 instructions. There should also be practical related to processor,
+memory, clusters, multithreading, Interfaces, pipelining.
+=== Cognitive Science
+Laboratory Works:
+The laboratory work includes implementing and simulating the concepts of cognition process,
+intelligent agents, neural networks. In addition, laboratory work can be extended to use the
+tools like PSY Toolkit, PsyNeuLink etc.
+=== Advanced Java Programming
+Laboratory Works:
+The laboratory work includes writing programs related to basic java programming concepts,
+Designing GUI, Event Handling, JDBC, Network Programming, Web Programming, and
+Distributed Programming. They also learn to develop web applications using Java Web
+Frameworks.
+95
+=== Data Warehousing and Data Mining
+Laboratory Works:
+The laboratory should contain all the features mentioned in a course, which should include data
+preprocessing and cleaning, implementing classification, clustering, association algorithms in
+any programming language, and data visualization through data mining tools.
+=== Information Retrieval
+Laboratory Works:
+The laboratory should contain all the features mentioned in a course. The Laboratory work
+should contain at least following tasks
+1. Program to demonstrate the Boolean Retrieval Model and Vector Space Model
+2. Tokenize the words of large documents according to type and token
+3. Program to find the similarity between documents
+4. Implement Porter stemmer
+5. Build a spider that tracks only the link of nepali documents
+6. Group the online news onto different categorize like sports, entertainment, politics
+7. Build a recommender system for online music store
+=== Database Administration
+Laboratory Works:
+The laboratory work should include all the concepts mentioned in the course using any
+appropriate DBMS system.
+=== Software Project Management
+Laboratory / Project Work:
+Students should prepare a project report using different concepts of software project
+management. The project can be done in groups with at most four members in each group. Each
+group can select a case study and apply the concepts of software project management focusing
+on project analysis, scheduling, risk analysis, resource allocation, testing.
+=== Network Security
+Laboratory Works:
+The laboratory work includes implementation and simulation of Network Security Protocols,
+Intrusion Detection Systems, DDoS Attacks, Cloud Security and IoT Security Systems.
+=== Digital System Design
+Laboratory Works:
+Laboratory Exercise should cover the implementation of combinational and sequential circuits,
+FSM, FPGA and VHDL. Testing and verification of circuits.
+Project Work:
+Design a sample of tool kit by using the design concepts of the course.
+=== Advanced Database
+Laboratory Works:
+Students should implement different concepts of database system studied in each unit of the
+course during lab time and should submit a mini project at the end the course.
+=== Advanced Networking with IPv6
+Laboratory work:
+For the lab work, one PC to one student either in virtual environment or real environment will be
+provided. Students will be divided into group of 3 students. The working environment and
+machine connectivity will look like the following:
+128
+Tools Needed: TCPDUMP & WIRESHARK, VMWare Environment, Linux/FreeBSD,
+Windows
+Lab 1: Enable IPv6 in Windows/Linux
+Lab 2: IPv6 Header Analysis
+Lab 3: IPv6 Packet analysis (neighbor/router solicitation/discovery)
+Lab 4: Unicast Routing Implementation using Zebra-OSPF & OSPF phase analysis
+Lab 5: Multicast Routing Implementation using XORP-PIM/SM & PIM/SM phase analysis
+Lab 6: SDN enabled IPv6 network implementaion with Mininet
+Lab 7: ONOS, SDN-IP implementation for routing implementaiotn in SoDIP6 network
+=== Distributed Networking
+Laboratory Works:
+Laboratory exercise should consist of tasks related configuration of distributed system, client
+server applications, message passing, remote method invocation, remote procedure calls, socket
+and system calls, and reliability and replication techniques.
+130
+=== Game Technology
+Laboratory Works:
+The Laboratory work includes designing and developing games using Unity game editor and
+engine.
+=== Distributed and Object Oriented Database
+Laboratory Works:
+Students should implement all the concepts of object oriented and distributed databases
+mentioned in the course.
+=== Introduction to Cloud Computing
+Laboratory Works:
+The practical work consists of all features of cloud computing.
+=== Geographical Information System
+Laboratory work:
+The lab should cover at least the concepts given in each chapter.
+=== Decision Support System and Expert System
+Laboratory Work: Student should study some widely used decision support systems and expert
+systems. Besides, student need to develop decision support systems or expert systems as a mini-
+project.
+=== Mobile Application Development
+Laboratory Works: The laboratory should contain all the features mentioned in a course, which
+should include
+ Language overview (Java, Object oriented concept)
+ Basic Concept of Android application architecture
+o source, resource folder concept
+o Terminology for android
+ Concept of android Layouts
+o Concept of Linear layout, Relative layout, toolbar
+o Concepts of list view, recycler view, grid view, scroll view, view pager, tab
+Layout
+o Create form and form validation
+o Alert Dialogs, Toast
+o Popup
+ Shared Preference
+ Menu
+o Option menu, context menu
+ Introduction to Activity, Fragment
+o Simple activity information
+o Working with intents
+ Theme and Style
+ Database
+o Simple overview to database (simple query)
+o SQLite overview
+143
+ API Implementation
+o Working with volley
+o Working with Retrofit
+ Advanced
+o Thread
+o JSON Parsing
+o Google Play Service (Maps, GPS)
+o FCM (Firebase Cloud Messaging)
+=== Real Time Systems
+Laboratory Work / Case Study:
+The laboratory work should focus on implementation of concepts related to scheduling, memory
+management, synchronization and optimization using suitable simulators and programming
+languages. There should also be a case study in group with at most 4 students focusing on any
+real time system implemented system.
+=== Network and System Administration
+Laboratory work:
+The laboratory work includes all the features mentioned in the course.
+Samples:
+1. Server/Client Installation over VMware Environment
+2. Packet Analysis by using TCPDUMP and WIRESHARK
+148
+3. Network Practice with Packet Tracer
+4. System Administration: User/Group management, File System Management ….
+5. Network Configuration: Start/Stop network Service, network interface configuration
+6. Firewall Configuration
+7. DNS and DHCP Configuration and Troubleshooting
+8. Web and Proxy Server Configuration and Troubleshooting
+9. Basic Mail Server Configuration and Troubleshooting
+10. SAMBA, NFS, CUPS and FTP configuration and Troubleshooting
+11. SDN controller installation and client network implementation (OpenDaylight)
+12. Network topology programming with Mininet and visualization
+=== Embedded Systems Programming
+Laboratory Works:
+Programming in C and Assembly (KEIL and PROTEUS), GPIO Programming (LED, LCD,
+Keypad, Buzzer)

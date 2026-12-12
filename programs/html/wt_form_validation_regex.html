@@ -1,0 +1,108 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Event handling and form validation, RegExp
+  Validates a registration form with JavaScript and regular expressions
+  (name, email, Nepali mobile number, strong password, matching confirm,
+  age range, gender radio, terms checkbox) on submit and live on input.
+  Run: open in a browser, try invalid values and press Register.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation with RegExp</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .row { margin: 8px 0; }
+        label { display: inline-block; width: 140px; }
+        .error { color: red; font-size: .9em; margin-left: 8px; }
+        input.bad { border: 2px solid red; }
+        input.good { border: 2px solid green; }
+        #result { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Registration</h1>
+    <!-- novalidate turns off the browser's own checks so our JavaScript does the work -->
+    <form id="reg" name="reg" novalidate>
+        <div class="row"><label for="name">Full name</label><input id="name" name="name"><span class="error" id="name_err"></span></div>
+        <div class="row"><label for="email">Email</label><input id="email" name="email"><span class="error" id="email_err"></span></div>
+        <div class="row"><label for="phone">Mobile</label><input id="phone" name="phone" placeholder="98XXXXXXXX"><span class="error" id="phone_err"></span></div>
+        <div class="row"><label for="pwd">Password</label><input id="pwd" name="pwd" type="password"><span class="error" id="pwd_err"></span></div>
+        <div class="row"><label for="cpwd">Confirm password</label><input id="cpwd" name="cpwd" type="password"><span class="error" id="cpwd_err"></span></div>
+        <div class="row"><label for="age">Age</label><input id="age" name="age" type="number"><span class="error" id="age_err"></span></div>
+        <div class="row"><label>Gender</label>
+            <input type="radio" name="gender" value="M">M <input type="radio" name="gender" value="F">F
+            <input type="radio" name="gender" value="O">Other<span class="error" id="gender_err"></span></div>
+        <div class="row"><label></label><input type="checkbox" id="terms"> I accept the terms<span class="error" id="terms_err"></span></div>
+        <div class="row"><label></label><button type="submit">Register</button></div>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        // Each rule: a regular expression plus the message shown when it fails
+        const rules = {
+            name:  [/^[A-Za-z]+( [A-Za-z]+)+$/, "Enter first and last name (letters only)"],
+            email: [/^[\w.+-]+@[A-Za-z\d-]+(\.[A-Za-z\d-]+)*\.[A-Za-z]{2,}$/, "Enter a valid email address"],
+            phone: [/^(98|97|96)\d{8}$/, "Mobile must be 10 digits starting with 98, 97 or 96"],
+            // look-aheads: at least one lowercase, uppercase, digit, special char; 8+ chars
+            pwd:   [/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/,
+                    "8+ characters with upper, lower, digit and special character"]
+        };
+
+        function setError(id, msg) {
+            document.getElementById(id + "_err").textContent = msg;
+            const el = document.getElementById(id);
+            if (el && el.tagName === "INPUT" && el.type !== "checkbox") {
+                el.classList.toggle("bad", msg !== "");
+                el.classList.toggle("good", msg === "");
+            }
+            return msg === "";
+        }
+
+        function checkField(id) {
+            const value = document.getElementById(id).value.trim();
+            if (value === "") return setError(id, "This field is required");
+            const [regex, msg] = rules[id];
+            return setError(id, regex.test(value) ? "" : msg);
+        }
+
+        function checkConfirm() {
+            const p = document.getElementById("pwd").value, c = document.getElementById("cpwd").value;
+            return setError("cpwd", c === "" ? "Please confirm the password" : (p === c ? "" : "Passwords do not match"));
+        }
+
+        function checkAge() {
+            const age = parseInt(document.getElementById("age").value, 10);
+            return setError("age", (age >= 16 && age <= 60) ? "" : "Age must be between 16 and 60");
+        }
+
+        function checkGender() {
+            const chosen = document.querySelector('input[name="gender"]:checked');
+            return setError("gender", chosen ? "" : "Select a gender");
+        }
+
+        function checkTerms() {
+            return setError("terms", document.getElementById("terms").checked ? "" : "You must accept the terms");
+        }
+
+        // Live validation while typing
+        for (const id of Object.keys(rules)) {
+            document.getElementById(id).addEventListener("input", () => checkField(id));
+        }
+        document.getElementById("cpwd").addEventListener("input", checkConfirm);
+        document.getElementById("age").addEventListener("input", checkAge);
+
+        document.getElementById("reg").addEventListener("submit", function (event) {
+            event.preventDefault();            // stop submission until everything is valid
+            // Use & instead of && so EVERY check runs and shows its message
+            const ok = checkField("name") & checkField("email") & checkField("phone") &
+                       checkField("pwd") & checkConfirm() & checkAge() & checkGender() & checkTerms();
+            document.getElementById("result").textContent = ok
+                ? "All fields are valid. Form would now be submitted to the server."
+                : "";
+            if (ok) this.reset();
+        });
+    </script>
+</body>
+</html>

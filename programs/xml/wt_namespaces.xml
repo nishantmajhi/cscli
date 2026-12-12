@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - XML Namespace
+  Two vocabularies both use an element called "table" (an HTML table and a piece
+  of furniture). Prefixes bound to namespace URIs keep them apart; a default
+  namespace applies to unprefixed elements. Attributes are not in the default namespace.
+  Check: xmllint -noout wt_namespaces.xml
+-->
+<shop:store xmlns:shop="http://example.com/shop"
+            xmlns:h="http://www.w3.org/1999/xhtml"
+            xmlns:f="http://example.com/furniture">
+
+    <!-- h:table = an HTML table -->
+    <h:table border="1">
+        <h:tr><h:th>Item</h:th><h:th>Price</h:th></h:tr>
+        <h:tr><h:td>Coffee table</h:td><h:td>8000</h:td></h:tr>
+    </h:table>
+
+    <!-- f:table = a piece of furniture; same local name, different namespace -->
+    <f:table f:material="wood">
+        <f:name>Coffee table</f:name>
+        <f:width unit="cm">80</f:width>
+        <f:length unit="cm">120</f:length>
+    </f:table>
+
+    <!-- Default namespace: every unprefixed element inside belongs to the furniture namespace -->
+    <chair xmlns="http://example.com/furniture">
+        <name>Office chair</name>
+        <price currency="NPR">12000</price>
+    </chair>
+
+    <!-- Undeclaring the default namespace -->
+    <note xmlns="">This note element is in no namespace.</note>
+</shop:store>

@@ -1,0 +1,23 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Understanding Tag Helpers - built-in and custom tag helpers
+   Uses the custom <email> and bs-alert helpers from c#/nc_custom_tag_helper.cs
+   next to common built-in helpers (anchor, environment, cache, image versioning).
+   Save as Views/Home/TagHelpers.cshtml. *@
+@addTagHelper *, College
+@{
+    ViewData["Title"] = "Tag helpers";
+}
+
+<h1>Tag helpers</h1>
+
+<p>Write to <email address="exam@tu.edu.np"></email> or
+   <email address="info@tu.edu.np">the information desk</email>.</p>
+
+<div bs-alert="warning" dismissible="true">Exam form deadline is Friday.</div>
+<div bs-alert="success">Results published.</div>
+
+@* built-in tag helpers *@
+<a asp-controller="Students" asp-action="Details" asp-route-id="7">Student 7</a>
+<img src="~/images/logo.png" asp-append-version="true" alt="logo" />
+<environment exclude="Development"><p>Production build</p></environment>
+<cache expires-after="@TimeSpan.FromSeconds(30)">Cached at @DateTime.Now.ToLongTimeString()</cache>

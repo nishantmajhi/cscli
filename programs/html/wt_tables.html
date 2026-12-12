@@ -1,0 +1,68 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Tables
+  Table with caption, thead/tbody/tfoot, th scope, rowspan and colspan, plus
+  the classic timetable layout.
+  Run: open this file in a web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Tables</title>
+    <style>
+        table { border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #333; padding: 6px 10px; text-align: center; }
+        thead { background: #ddeeff; }
+        tfoot { background: #f3f3f3; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Tables</h1>
+
+    <h2>Simple table with head, body and foot</h2>
+    <table>
+        <caption>Marks of Students</caption>
+        <thead>
+            <tr><th scope="col">Roll</th><th scope="col">Name</th><th scope="col">Marks</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Asha</td><td>78</td></tr>
+            <tr><td>2</td><td>Bikash</td><td>85</td></tr>
+            <tr><td>3</td><td>Chandra</td><td>69</td></tr>
+        </tbody>
+        <tfoot>
+            <tr><td colspan="2">Average</td><td>77.33</td></tr>
+        </tfoot>
+    </table>
+
+    <h2>rowspan and colspan</h2>
+    <table>
+        <tr>
+            <th rowspan="2">Name</th>
+            <th colspan="2">Marks</th>   <!-- one cell spanning two columns -->
+            <th rowspan="2">Total</th>   <!-- one cell spanning two rows -->
+        </tr>
+        <tr>
+            <th>Theory</th>
+            <th>Practical</th>
+        </tr>
+        <tr><td>Asha</td><td>50</td><td>18</td><td>68</td></tr>
+        <tr><td>Bikash</td><td>55</td><td>19</td><td>74</td></tr>
+    </table>
+
+    <h2>Class routine (timetable)</h2>
+    <table>
+        <tr><th>Day</th><th>7:00</th><th>8:00</th><th>9:00</th><th>10:00</th></tr>
+        <tr><td>Sunday</td><td>Web Tech</td><td>Multimedia</td><td rowspan="3">Break</td><td>Lab</td></tr>
+        <tr><td>Monday</td><td colspan="2">Web Technology Lab</td><td>Compiler</td></tr>
+        <tr><td>Tuesday</td><td>Compiler</td><td>Web Tech</td><td>Project</td></tr>
+    </table>
+
+    <h2>Old presentational attributes (avoid; use CSS instead)</h2>
+    <table border="1" cellpadding="5" cellspacing="0" width="300">
+        <tr bgcolor="yellow"><th align="left">Item</th><th align="right">Price</th></tr>
+        <tr><td>Pen</td><td align="right">20</td></tr>
+    </table>
+</body>
+</html>

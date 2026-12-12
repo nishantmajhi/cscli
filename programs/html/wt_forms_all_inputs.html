@@ -1,0 +1,118 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Forms, form elements, id and class attributes
+  A registration form using every HTML5 input type plus select, datalist,
+  textarea, fieldset/legend, label, and HTML5 validation attributes.
+  Run: open in a browser; on submit the data is shown in the address bar (method="get").
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Forms - All Input Types</title>
+    <style>
+        label { display: inline-block; width: 160px; }
+        .row { margin: 6px 0; }
+        #title { color: navy; }          /* id selector: unique element */
+        .required { color: red; }        /* class selector: many elements */
+    </style>
+</head>
+<body>
+    <h1 id="title">Student Registration</h1>
+    <!-- action = where data is sent, method = GET (in URL) or POST (in body) -->
+    <form action="" method="get" autocomplete="on">
+
+        <fieldset>
+            <legend>Text inputs</legend>
+            <div class="row"><label for="name">Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Full name" required maxlength="40"></div>
+            <div class="row"><label for="pwd">Password <span class="required">*</span></label>
+                <input type="password" id="pwd" name="pwd" required minlength="6"></div>
+            <div class="row"><label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com"></div>
+            <div class="row"><label for="url">Website</label>
+                <input type="url" id="url" name="url"></div>
+            <div class="row"><label for="tel">Phone</label>
+                <input type="tel" id="tel" name="tel" pattern="[0-9]{10}" title="10 digits"></div>
+            <div class="row"><label for="search">Search</label>
+                <input type="search" id="search" name="q"></div>
+            <div class="row"><label for="ro">Read only</label>
+                <input type="text" id="ro" name="ro" value="cannot edit" readonly></div>
+            <div class="row"><label for="dis">Disabled</label>
+                <input type="text" id="dis" value="not submitted" disabled></div>
+            <input type="hidden" name="form_id" value="reg2079">
+        </fieldset>
+
+        <fieldset>
+            <legend>Numbers, dates and colours</legend>
+            <div class="row"><label for="age">Age</label>
+                <input type="number" id="age" name="age" min="16" max="60" step="1"></div>
+            <div class="row"><label for="range">Satisfaction</label>
+                <input type="range" id="range" name="range" min="0" max="10" value="5"></div>
+            <div class="row"><label for="dob">Date of birth</label>
+                <input type="date" id="dob" name="dob"></div>
+            <div class="row"><label for="time">Time</label>
+                <input type="time" id="time" name="time"></div>
+            <div class="row"><label for="dtl">Date and time</label>
+                <input type="datetime-local" id="dtl" name="dtl"></div>
+            <div class="row"><label for="month">Month</label>
+                <input type="month" id="month" name="month"></div>
+            <div class="row"><label for="week">Week</label>
+                <input type="week" id="week" name="week"></div>
+            <div class="row"><label for="color">Favourite colour</label>
+                <input type="color" id="color" name="color" value="#3366ff"></div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Choices</legend>
+            <div class="row"><span>Gender:</span>
+                <input type="radio" id="m" name="gender" value="male" checked><label for="m" style="width:auto">Male</label>
+                <input type="radio" id="f" name="gender" value="female"><label for="f" style="width:auto">Female</label>
+                <input type="radio" id="o" name="gender" value="other"><label for="o" style="width:auto">Other</label>
+            </div>
+            <div class="row"><span>Hobbies:</span>
+                <input type="checkbox" id="h1" name="hobby[]" value="music"><label for="h1" style="width:auto">Music</label>
+                <input type="checkbox" id="h2" name="hobby[]" value="sports"><label for="h2" style="width:auto">Sports</label>
+                <input type="checkbox" id="h3" name="hobby[]" value="coding" checked><label for="h3" style="width:auto">Coding</label>
+            </div>
+            <div class="row"><label for="faculty">Faculty</label>
+                <select id="faculty" name="faculty">
+                    <optgroup label="Science">
+                        <option value="csit" selected>BSc CSIT</option>
+                        <option value="bit">BIT</option>
+                    </optgroup>
+                    <optgroup label="Management">
+                        <option value="bba">BBA</option>
+                    </optgroup>
+                </select></div>
+            <div class="row"><label for="subjects">Subjects (multiple)</label>
+                <select id="subjects" name="subjects[]" multiple size="3">
+                    <option>Web Technology</option><option>Compiler</option><option>Multimedia</option>
+                </select></div>
+            <div class="row"><label for="city">City (datalist)</label>
+                <input list="cities" id="city" name="city">
+                <datalist id="cities"><option value="Kathmandu"><option value="Pokhara"><option value="Biratnagar"></datalist></div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Others</legend>
+            <div class="row"><label for="photo">Photo</label>
+                <input type="file" id="photo" name="photo" accept="image/*"></div>
+            <div class="row"><label for="addr">Address</label>
+                <textarea id="addr" name="addr" rows="3" cols="30" placeholder="Your address"></textarea></div>
+            <div class="row"><label>Progress</label>
+                <progress value="70" max="100">70%</progress>
+                <meter value="0.6" min="0" max="1">60%</meter></div>
+        </fieldset>
+
+        <p>
+            <input type="submit" value="Register">
+            <input type="reset" value="Clear">
+            <input type="button" value="Plain button" onclick="alert('input type=button does nothing by itself')">
+            <input type="image" alt="Image submit" width="24" height="24"
+                   src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='24' height='24' fill='green'/%3E%3C/svg%3E">
+            <button type="submit">&lt;button&gt; submit</button>
+        </p>
+    </form>
+</body>
+</html>

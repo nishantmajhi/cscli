@@ -1,0 +1,93 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: HTML Events / Unit 4: Event Handling
+  Window events (load, resize, scroll, beforeunload), form element events
+  (focus, blur, change, input, submit, reset, select), keyboard events
+  (keydown, keyup) and mouse events (click, dblclick, mouseover/out, mousemove,
+  contextmenu). Shows inline handlers, DOM property handlers and addEventListener.
+  Run: open in a browser and interact; every event is logged in the box at the bottom.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Events</title>
+    <style>
+        #box { width: 200px; height: 100px; background: lightblue; text-align: center; line-height: 100px; user-select: none; }
+        #log { height: 200px; overflow-y: scroll; background: #222; color: #0f0; font-family: monospace; padding: 5px; }
+        section { margin-bottom: 14px; }
+    </style>
+</head>
+<!-- 1) Inline handler attribute on body: window load event -->
+<body onload="log('window: load (page fully loaded)')">
+    <h1>HTML Events</h1>
+
+    <section>
+        <h2>Mouse events</h2>
+        <div id="box">Hover / click me</div>
+    </section>
+
+    <section>
+        <h2>Keyboard events</h2>
+        <input id="keys" placeholder="Type here">
+        <span id="keyinfo"></span>
+    </section>
+
+    <section>
+        <h2>Form element events</h2>
+        <form id="f">
+            <input id="name" name="name" placeholder="focus / blur / input">
+            <select id="sel"><option>Kathmandu</option><option>Pokhara</option></select>
+            <textarea id="ta" rows="1">select some text</textarea>
+            <button type="submit">Submit</button> <button type="reset">Reset</button>
+        </form>
+    </section>
+
+    <h2>Event log</h2>
+    <div id="log"></div>
+
+    <script>
+        function log(msg) {
+            const d = document.getElementById("log");
+            d.innerHTML = new Date().toLocaleTimeString() + "  " + msg + "<br>" + d.innerHTML;
+        }
+
+        // 2) DOM property handlers (only one handler per event)
+        window.onresize = () => log("window: resize to " + innerWidth + "x" + innerHeight);
+        window.onscroll = () => log("window: scroll " + Math.round(scrollY));
+
+        // 3) addEventListener (can attach many handlers to the same event)
+        const box = document.getElementById("box");
+        box.addEventListener("click", e => log("mouse: click at (" + e.offsetX + "," + e.offsetY + ")"));
+        box.addEventListener("dblclick", () => log("mouse: dblclick"));
+        box.addEventListener("mouseover", () => { box.style.background = "orange"; log("mouse: mouseover"); });
+        box.addEventListener("mouseout", () => { box.style.background = "lightblue"; log("mouse: mouseout"); });
+        box.addEventListener("mousedown", e => log("mouse: mousedown button " + e.button));
+        box.addEventListener("mouseup", () => log("mouse: mouseup"));
+        box.addEventListener("contextmenu", e => { e.preventDefault(); log("mouse: contextmenu (right click blocked)"); });
+        box.addEventListener("mousemove", e => box.textContent = "x=" + e.offsetX + " y=" + e.offsetY);
+
+        const keys = document.getElementById("keys");
+        keys.addEventListener("keydown", e => {
+            document.getElementById("keyinfo").textContent = "key=" + e.key + " code=" + e.code +
+                (e.ctrlKey ? " +Ctrl" : "") + (e.shiftKey ? " +Shift" : "");
+            log("keyboard: keydown " + e.key);
+        });
+        keys.addEventListener("keyup", e => log("keyboard: keyup " + e.key));
+
+        const name = document.getElementById("name");
+        name.addEventListener("focus", () => log("form: focus on name"));
+        name.addEventListener("blur", () => log("form: blur (left name)"));
+        name.addEventListener("input", () => log("form: input -> " + name.value));
+        document.getElementById("sel").addEventListener("change", e => log("form: change -> " + e.target.value));
+        document.getElementById("ta").addEventListener("select", () => log("form: select (text selected)"));
+        document.getElementById("f").addEventListener("submit", e => {
+            e.preventDefault();                    // stop the page from reloading
+            log("form: submit (prevented)");
+        });
+        document.getElementById("f").addEventListener("reset", () => log("form: reset"));
+
+        window.addEventListener("beforeunload", () => console.log("window: beforeunload"));
+    </script>
+</body>
+</html>

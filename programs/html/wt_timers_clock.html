@@ -1,0 +1,82 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Window object timers and the Date object
+  setInterval for a live digital clock, setTimeout for a delayed message,
+  clearInterval for a start/stop stopwatch, and a countdown timer.
+  Run: open in a browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timers and Clock</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .big { font-size: 2.5em; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Digital clock (setInterval)</h1>
+    <div id="clock" class="big"></div>
+    <div id="date"></div>
+
+    <h1>Delayed message (setTimeout)</h1>
+    <button onclick="delayed()">Show message after 2 seconds</button>
+    <span id="msg"></span>
+
+    <h1>Stopwatch (setInterval / clearInterval)</h1>
+    <div id="sw" class="big">00:00.0</div>
+    <button onclick="startSW()">Start</button>
+    <button onclick="stopSW()">Stop</button>
+    <button onclick="resetSW()">Reset</button>
+
+    <h1>Countdown</h1>
+    <input id="secs" type="number" value="10" min="1"> seconds
+    <button onclick="countdown()">Start countdown</button>
+    <div id="cd" class="big"></div>
+
+    <script>
+        const pad = n => String(n).padStart(2, "0");
+
+        // ---- Clock ----
+        function tick() {
+            const now = new Date();
+            document.getElementById("clock").textContent =
+                pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+            document.getElementById("date").textContent = now.toDateString();
+        }
+        tick();
+        setInterval(tick, 1000);              // call tick every 1000 ms
+
+        // ---- setTimeout ----
+        function delayed() {
+            document.getElementById("msg").textContent = "waiting...";
+            setTimeout(() => document.getElementById("msg").textContent = "Hello after 2 s!", 2000);
+        }
+
+        // ---- Stopwatch ----
+        let swId = null, tenths = 0;
+        function showSW() {
+            const m = Math.floor(tenths / 600), s = Math.floor(tenths / 10) % 60, t = tenths % 10;
+            document.getElementById("sw").textContent = pad(m) + ":" + pad(s) + "." + t;
+        }
+        function startSW() { if (swId === null) swId = setInterval(() => { tenths++; showSW(); }, 100); }
+        function stopSW()  { clearInterval(swId); swId = null; }
+        function resetSW() { stopSW(); tenths = 0; showSW(); }
+
+        // ---- Countdown ----
+        let cdId = null;
+        function countdown() {
+            clearInterval(cdId);
+            let left = parseInt(document.getElementById("secs").value, 10) || 10;
+            const out = document.getElementById("cd");
+            out.textContent = left;
+            cdId = setInterval(() => {
+                left--;
+                out.textContent = left > 0 ? left : "Time up!";
+                if (left <= 0) clearInterval(cdId);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

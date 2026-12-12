@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Menu - option menu resource: plain items, a checkable item, a group and a sub-menu
+  Used by java/android_option_menu.java.
+  Android Studio: save as app/src/main/res/menu/android_option_menu_menu.xml
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_login"
+        android:title="Login"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_logout"
+        android:title="Logout"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_profile"
+        android:title="Profile" />
+    <item
+        android:id="@+id/menu_notifications"
+        android:checkable="true"
+        android:title="Notifications" />
+
+    <item
+        android:id="@+id/menu_sort"
+        android:title="Sort by">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/menu_sort_name"
+                    android:title="Name" />
+                <item
+                    android:id="@+id/menu_sort_date"
+                    android:title="Date" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/menu_about"
+        android:orderInCategory="100"
+        android:title="About" />
+</menu>

@@ -1,0 +1,42 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Pseudo-classes and pseudo-elements
+  Link states (:link :visited :hover :active), :focus, :checked, :disabled,
+  :valid/:invalid, structural :first-child :nth-child() :not(), and
+  ::before ::after ::first-letter ::first-line ::selection ::placeholder.
+  Run: open in a browser; styles come from ../css/wt_pseudo_classes.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pseudo-classes and Pseudo-elements</title>
+    <link rel="stylesheet" href="../css/wt_pseudo_classes.css">
+</head>
+<body>
+    <h1>Pseudo-classes</h1>
+    <p><a href="#unvisited-target">A link</a> - hover it, then press and hold the mouse (active).</p>
+
+    <ul class="list">
+        <li>first-child (red)</li><li>even rows striped</li><li>odd</li>
+        <li>even</li><li>odd</li><li>last-child (bold)</li>
+    </ul>
+
+    <form>
+        <input type="text" placeholder="Focus me (outline turns green)"><br>
+        <input type="email" placeholder="Type an e-mail (valid/invalid colour)" required><br>
+        <input type="text" value="disabled input" disabled><br>
+        <label><input type="checkbox"> <span>Check me (label turns bold green when :checked)</span></label>
+    </form>
+
+    <p class="note special">This p has :not(.special) not applied.</p>
+    <p class="note">This p.note matches .note:not(.special).</p>
+
+    <h1>Pseudo-elements</h1>
+    <p class="drop">Drop cap with ::first-letter. The first line of this long paragraph is styled
+        differently with ::first-line, no matter how the browser wraps the text. Select some text
+        to see the ::selection colours. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p class="quote">::before and ::after add generated content</p>
+    <p class="required-field">Name</p>
+</body>
+</html>

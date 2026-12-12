@@ -1,0 +1,45 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 6: State Management - Client-side strategy: Hidden Fields (plus Session in a view)
+   A 3-step form: values entered in earlier steps are carried forward in
+   <input type="hidden"> fields, so the server keeps no state between posts.
+   Save as Views/State/Wizard.cshtml (pairs with c#/nc_state_management.cs). *@
+@using Microsoft.AspNetCore.Http
+@model College.Controllers.WizardModel
+@{
+    ViewData["Title"] = "Registration wizard";
+}
+
+<h1>Step @Model.Step of 3</h1>
+<p>Session visits so far: @(Context.Session.GetInt32("Visits") ?? 0)</p>
+
+<form asp-action="Wizard" method="post">
+    <input type="hidden" asp-for="Step" />
+
+    @if (Model.Step == 1)
+    {
+        <label asp-for="Name"></label> <input asp-for="Name" />
+    }
+    else
+    {
+        <input type="hidden" asp-for="Name" />   @* carried from step 1 *@
+    }
+
+    @if (Model.Step == 2)
+    {
+        <label asp-for="Program"></label> <input asp-for="Program" />
+    }
+    else if (Model.Step > 2)
+    {
+        <input type="hidden" asp-for="Program" />
+    }
+
+    @if (Model.Step < 3)
+    {
+        <button type="submit">Next</button>
+    }
+    else
+    {
+        <p>Summary: @Model.Name will study @Model.Program.</p>
+        <p>Note: hidden fields can be edited by the user - validate them again on the server.</p>
+    }
+</form>

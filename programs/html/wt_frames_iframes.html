@@ -1,0 +1,47 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Frames
+  Inline frames (iframe) with src, srcdoc, name + link target and sandbox.
+  The old frameset/frame tags (removed in HTML5) are shown in a comment.
+  Run: open this file in a web browser (keep the other wt_*.html files in the same folder).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Frames and Iframes</title>
+    <style> iframe { border: 2px solid #446; margin: 4px; } </style>
+</head>
+<body>
+    <h1>Inline frames</h1>
+
+    <h2>1. iframe showing another page</h2>
+    <iframe src="wt_lists.html" width="400" height="200" title="Lists page"></iframe>
+
+    <h2>2. iframe with inline HTML (srcdoc)</h2>
+    <iframe srcdoc="<h3 style='color:green'>Hello from srcdoc</h3><p>This document lives inside the attribute.</p>"
+            width="400" height="120" title="srcdoc demo"></iframe>
+
+    <h2>3. Links that load into a named iframe</h2>
+    <p>
+        <a href="wt_tables.html" target="viewer">Tables</a> |
+        <a href="wt_text_formatting.html" target="viewer">Text formatting</a> |
+        <a href="wt_basic_structure.html" target="viewer">Basic structure</a>
+    </p>
+    <iframe name="viewer" width="600" height="250" title="Viewer"></iframe>
+
+    <h2>4. Sandboxed iframe (scripts blocked)</h2>
+    <iframe sandbox srcdoc="<button onclick=&quot;alert('hi')&quot;>Scripts are disabled here</button>"
+            width="400" height="60" title="sandbox"></iframe>
+
+    <!--
+    OLD STYLE (HTML 4 frameset - not supported in HTML5). A frameset page had NO <body>:
+
+    <frameset cols="25%,75%">
+        <frame src="menu.html" name="menu">
+        <frame src="content.html" name="content">
+        <noframes>Your browser does not support frames.</noframes>
+    </frameset>
+    -->
+</body>
+</html>

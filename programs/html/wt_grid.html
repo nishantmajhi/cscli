@@ -1,0 +1,41 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - CSS Grid layout
+  grid-template-columns/rows, fr units, repeat(), gap, spanning with
+  grid-column/grid-row, named grid-template-areas, and auto-fit with minmax().
+  Run: open in a browser; styles come from ../css/wt_grid.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Grid</title>
+    <link rel="stylesheet" href="../css/wt_grid.css">
+</head>
+<body>
+    <h1>CSS Grid</h1>
+
+    <h2>Basic 3-column grid with spanning</h2>
+    <div class="grid">
+        <div class="cell wide">1 (spans 2 columns)</div>
+        <div class="cell">2</div>
+        <div class="cell tall">3 (spans 2 rows)</div>
+        <div class="cell">4</div><div class="cell">5</div>
+        <div class="cell">6</div><div class="cell">7</div>
+    </div>
+
+    <h2>Page layout with grid-template-areas</h2>
+    <div class="layout">
+        <header>Header</header>
+        <nav>Nav</nav>
+        <main>Main content</main>
+        <aside>Aside</aside>
+        <footer>Footer</footer>
+    </div>
+
+    <h2>Auto-fit gallery (resize the window)</h2>
+    <div class="gallery">
+        <div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div>
+    </div>
+</body>
+</html>

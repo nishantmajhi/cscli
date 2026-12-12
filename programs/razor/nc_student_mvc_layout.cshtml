@@ -1,0 +1,48 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - Layouts, sections, partial rendering
+   The master page shared by all views: @RenderBody() inserts the view, @RenderSection
+   adds optional per-view scripts, environment/link tag helpers pick CSS.
+   Save as Views/Shared/_Layout.cshtml (pairs with c#/nc_student_mvc.cs); Views/_ViewStart.cshtml
+   contains: @{ Layout = "_Layout"; }   *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - College Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand bg-light mb-3 px-3">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">College Portal</a>
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Index">Students</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Create">Add Student</a></li>
+        </ul>
+        <span class="ms-auto">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <text>Hello, @User.Identity.Name</text>
+            }
+        </span>
+    </nav>
+
+    <main class="container">
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert alert-success">@msg</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="container mt-4 text-muted">&copy; @DateTime.Now.Year - CSC378 Lab</footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <environment include="Development">
+        <script>console.log("Development build");</script>
+    </environment>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

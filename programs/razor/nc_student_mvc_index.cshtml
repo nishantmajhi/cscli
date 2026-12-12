@@ -1,0 +1,53 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - Razor syntax, strongly typed model, tag helpers
+   List view for StudentsController.Index: @model, @foreach, @if, ViewData,
+   a GET search form, and anchor tag helpers that generate route URLs.
+   Save as Views/Students/Index.cshtml (pairs with c#/nc_student_mvc.cs). *@
+@model IEnumerable<Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1>Students</h1>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="search" value="@ViewData["Search"]" placeholder="Search by name" />
+    <button type="submit">Search</button>
+    <a asp-action="Create">Add new</a>
+</form>
+
+@if (!Model.Any())
+{
+    <p>No students found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Name)</th>
+                <th>@Html.DisplayNameFor(m => m.Program)</th>
+                <th>@Html.DisplayNameFor(m => m.Semester)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Name</td>  @* @ output is HTML-encoded automatically *@
+                    <td>@s.Program</td>
+                    <td>@s.Semester</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@s.Id">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@s.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@s.Id" method="post" style="display:inline">
+                            <button type="submit" onclick="return confirm('Delete this student?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p>Total: @Model.Count() student(s)</p>
+}

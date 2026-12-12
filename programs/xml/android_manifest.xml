@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Basic concept of Android application architecture - the AndroidManifest.xml of the lab app
+  Declares the permissions, every android_* activity, the FCM service, the Maps API key and the
+  <queries> needed on Android 11+ for implicit intents. The package/namespace (com.example.csit)
+  is set in app/build.gradle (namespace "com.example.csit").
+  Android Studio: save as app/src/main/AndroidManifest.xml; the theme comes from
+  xml/android_theme_style_styles.xml (res/values/).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Normal permissions (granted at install) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Dangerous permissions (also requested at run time) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!-- Android 11+ package visibility: apps our implicit intents may look for -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="CSC484 Lab"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Csit.Light">
+
+        <!-- The launcher activity: MAIN action + LAUNCHER category puts it in the app drawer -->
+        <activity
+            android:name=".android_main_menu"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".android_linear_layout" />
+        <activity android:name=".android_relative_layout" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".android_constraint_layout" />
+        <!-- Uses its own Toolbar, so its theme has no action bar -->
+        <activity android:name=".android_toolbar" android:theme="@style/Theme.Csit.NoActionBar" />
+        <activity android:name=".android_list_view" />
+        <activity android:name=".android_recycler_view" />
+        <activity android:name=".android_grid_view" />
+        <activity android:name=".android_scroll_view" />
+        <activity android:name=".android_view_pager_tabs" />
+        <activity android:name=".android_form_validation" />
+        <activity android:name=".android_alert_dialog" />
+        <activity android:name=".android_toast" />
+        <activity android:name=".android_popup" />
+        <activity android:name=".android_shared_preferences" />
+        <activity android:name=".android_option_menu" />
+        <activity android:name=".android_context_menu" />
+        <activity android:name=".android_activity_lifecycle" />
+        <activity android:name=".android_explicit_intent" />
+        <!-- parentActivityName gives the Up (back arrow) navigation target -->
+        <activity
+            android:name=".android_explicit_intent_second"
+            android:parentActivityName=".android_explicit_intent" />
+        <activity android:name=".android_implicit_intent" />
+        <activity android:name=".android_fragment" />
+        <activity android:name=".android_theme_style" />
+        <activity android:name=".android_sqlite_crud" />
+        <activity android:name=".android_volley_api" />
+        <activity android:name=".android_retrofit_api" />
+        <activity android:name=".android_thread_handler" />
+        <activity android:name=".android_json_parsing" />
+        <activity android:name=".android_google_maps" />
+        <activity android:name=".android_gps_location" />
+        <activity android:name=".android_content_provider" />
+        <activity android:name=".android_send_sms" />
+        <activity android:name=".android_voice_ui" />
+
+        <!-- Firebase Cloud Messaging: the service receives MESSAGING_EVENT broadcasts -->
+        <service
+            android:name=".android_fcm_service"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Google Maps API key from the Google Cloud console (replace the placeholder) -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_MAPS_API_KEY" />
+    </application>
+</manifest>

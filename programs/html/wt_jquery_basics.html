@@ -1,0 +1,93 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - jQuery syntax, selectors, events and effects
+  $(selector).action() syntax, $(document).ready, selectors (id, class, element,
+  attribute, :first, :even), events (click, hover, keyup, on), effects (hide/show/toggle,
+  fade, slide, animate, chaining), DOM changes (text, html, css, addClass, append) and $.ajax.
+  Requires jQuery 3 from code.jquery.com (internet connection). Run: open in a browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Basics</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        #panel { background: #def; padding: 15px; width: 300px; }
+        #mover { width: 60px; height: 60px; background: tomato; position: relative; }
+        .big { font-size: 1.5em; color: purple; }
+        table td { padding: 4px 10px; }
+    </style>
+</head>
+<body>
+    <h1>jQuery Basics</h1>
+
+    <h2>Selectors</h2>
+    <p class="intro">First paragraph with class intro</p>
+    <p class="intro">Second paragraph with class intro</p>
+    <table id="tbl"><tr><td>Row 1</td></tr><tr><td>Row 2</td></tr><tr><td>Row 3</td></tr><tr><td>Row 4</td></tr></table>
+    <a href="https://example.com">external link</a>
+    <button id="sel">Run selectors</button>
+
+    <h2>Effects</h2>
+    <button id="hide">hide()</button> <button id="show">show()</button> <button id="toggle">toggle()</button>
+    <button id="fade">fadeToggle()</button> <button id="slide">slideToggle()</button>
+    <div id="panel">I am the panel.</div>
+    <br>
+    <button id="anim">animate() + chaining</button>
+    <div id="mover"></div>
+
+    <h2>Events and DOM</h2>
+    <input id="name" placeholder="Type your name"> <span id="hello"></span>
+    <br><br>
+    <button id="add">Add list item</button>
+    <ul id="items"><li>Click any item to remove it</li></ul>
+
+    <script>
+        // $(document).ready runs when the DOM is ready (short form: $(function () { ... }))
+        $(document).ready(function () {
+
+            $("#sel").click(function () {
+                $(".intro").css("background", "yellow");          // class selector
+                $("p:first").addClass("big");                     // first p
+                $("#tbl tr:even").css("background", "#eee");      // even rows
+                $("a[href^='https']").css("color", "green");      // attribute selector
+            });
+
+            $("#hide").click(() => $("#panel").hide(500));
+            $("#show").click(() => $("#panel").show(500));
+            $("#toggle").click(() => $("#panel").toggle());
+            $("#fade").click(() => $("#panel").fadeToggle("slow"));
+            $("#slide").click(() => $("#panel").slideToggle(400));
+
+            // Chaining: several actions on the same element in one statement
+            $("#anim").click(function () {
+                $("#mover")
+                    .animate({ left: "250px", opacity: 0.4 }, 800)
+                    .animate({ height: "120px" }, 400)
+                    .animate({ left: "0px", opacity: 1, height: "60px" }, 800);
+            });
+
+            $("#panel").hover(
+                function () { $(this).css("border", "2px solid blue"); },   // mouseenter
+                function () { $(this).css("border", "none"); }              // mouseleave
+            );
+
+            $("#name").keyup(function () {
+                $("#hello").text($(this).val() ? "Hello, " + $(this).val() + "!" : "");
+            });
+
+            let n = 1;
+            $("#add").click(() => $("#items").append("<li>Item " + n++ + "</li>"));
+            // .on() with a child selector also works for items added later (event delegation)
+            $("#items").on("click", "li", function () { $(this).fadeOut(300, function () { $(this).remove(); }); });
+
+            // AJAX with jQuery (same server script as wt_ajax_fetch.html; needs php -S)
+            $.ajax({ url: "../php/wt_ajax_fetch.php", data: { action: "time" }, dataType: "json" })
+                .done(d => $("h1").append(" <small>(server time " + d.time + ")</small>"))
+                .fail(() => console.log("AJAX demo skipped: run php -S to enable it"));
+        });
+    </script>
+</body>
+</html>

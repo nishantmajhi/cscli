@@ -1,0 +1,195 @@
+.TH CSCLI 1 "December 2026" "cscli 2.0.0" "User Commands"
+.SH NAME
+cscli \- browse and fetch example programs, and serve them over HTTP
+.SH SYNOPSIS
+.B cscli
+.B languages
+.RI [ options ]
+.br
+.B cscli
+.B programs
+.I LANGUAGE
+.RI [ options ]
+.br
+.B cscli
+.B view
+.I PROGRAM
+.RB [ \-l
+.IR LANGUAGE ]
+.RB [ \-o
+.IR FILE ]
+.RB [ \-f ]
+.RB [ \-\-no\-pager ]
+.RI [ options ]
+.br
+.B cscli
+.B serve
+.RB [ \-p
+.IR PORT ]
+.RB [ \-\-host
+.IR HOST ]
+.RB [ \-\-root
+.IR DIR ]
+.br
+.B cscli help
+.RI [ COMMAND ]
+.SH DESCRIPTION
+.B cscli
+asks a cscli API which languages it has, which programs are in a language,
+and what is in a program.
+.B cscli serve
+runs that API, serving a tree with one directory per language.
+.PP
+The result goes to standard output and everything else to standard error.
+On a terminal, lists have a heading and
+.B view
+pages long sources; otherwise lists are one name per line and
+.B view
+writes the source byte for byte.
+.SH EXAMPLES
+.nf
+cscli languages
+cscli programs php
+cscli view factorial.php > factorial.php
+cscli view factorial.php \-\-language python \-o factorial.py
+cscli languages \-\-json | jq \-r '.languages[]'
+cscli serve \-\-port 8080 \-\-root ./programs
+.fi
+.SH COMMANDS
+.TP
+.B languages
+List the languages the server has.
+.TP
+.BI programs " LANGUAGE"
+List the programs in a language.
+.TP
+.BI view " PROGRAM"
+Print the source of a program. A name on its own is looked for in every
+language, alphabetically, and the first match wins.
+.TP
+.B serve
+Run the HTTP API. Without
+.B \-\-root
+it serves the programs compiled into the executable. Ctrl-C stops it.
+.TP
+.BI help " [COMMAND]"
+Show help for a command.
+.SH OPTIONS
+These are accepted before or after the command.
+.TP
+.B \-\-json
+Print the result as JSON.
+.TP
+.B \-\-plain
+Print one name per line with no heading, even on a terminal.
+.TP
+.BR \-q ", " \-\-quiet
+Print only the result and errors.
+.TP
+.B \-\-verbose
+Also print the URLs fetched and the language a program came from.
+.TP
+.B \-\-no\-color
+Never use colour.
+.TP
+.B \-\-no\-input
+Never prompt; fail instead of asking.
+.TP
+.BI \-\-api\-url " URL"
+The API to talk to.
+.TP
+.BI \-\-timeout " SECONDS"
+Give up on a request after this long. The default is 10.
+.TP
+.BR \-h ", " \-\-help
+Show help.
+.TP
+.B \-\-version
+Show the version.
+.SS view
+.TP
+.BR \-l ", " \-\-language " \fILANGUAGE\fR"
+Take the program from this language. Empty means none.
+.TP
+.BR \-o ", " \-\-output " \fIFILE\fR"
+Write to
+.I FILE
+instead of standard output;
+.B \-
+means standard output. The file is written atomically.
+.TP
+.BR \-f ", " \-\-force
+Overwrite
+.I FILE
+without asking. Without this, an existing file is only replaced after a yes
+at a terminal.
+.TP
+.B \-\-no\-pager
+Do not page the source on a terminal.
+.SS serve
+.TP
+.BR \-p ", " \-\-port " \fIPORT\fR"
+Port to listen on. The default is 6300.
+.TP
+.BI \-\-host " HOST"
+Address to listen on. The default is localhost.
+.TP
+.BI \-\-root " DIR"
+Serve the programs under
+.IR DIR :
+each subdirectory is a language, each file in one a program. Names starting
+with a dot are never listed.
+.SH ENVIRONMENT
+.TP
+.B CSCLI_API_URL
+The API to talk to; default http://localhost:6300.
+.TP
+.B CSCLI_TIMEOUT
+Seconds before a request gives up.
+.TP
+.BR CSCLI_PORT ", " CSCLI_HOST ", " CSCLI_ROOT
+Defaults for
+.BR serve .
+.TP
+.BR CSCLI_PAGER ", " PAGER
+Pager for
+.BR view ;
+default
+.BR "less \-FIRX" .
+An empty
+.B CSCLI_PAGER
+means no pager.
+.TP
+.BR NO_COLOR ", " CSCLI_NO_COLOR
+Set to anything to turn colour off.
+.TP
+.BR HTTPS_PROXY ", " HTTP_PROXY
+Proxies for requests.
+.PP
+Flags take precedence over environment variables. An empty variable counts
+as unset.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Failure: a server error, a file that could not be written, a refused
+overwrite.
+.TP
+.B 2
+Bad usage.
+.TP
+.B 3
+No such language or program.
+.TP
+.B 4
+The API could not be reached or did not answer in time.
+.TP
+.B 130
+Interrupted.
+.SH BUGS
+Report them at https://github.com/nishantmajhi/cscli/issues
+.SH SEE ALSO
+.BR curl (1),
+.BR less (1)

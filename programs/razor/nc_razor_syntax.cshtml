@@ -1,0 +1,65 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - Razor Syntax
+   A tour of Razor: implicit and explicit expressions, code blocks, @if/@foreach/
+   @switch, <text>, local functions, automatic HTML encoding vs Html.Raw,
+   @using, @inject, comments, and rendering a partial view.
+   Save as Views/Razor/Index.cshtml (pairs with c#/nc_razor_syntax.cs). *@
+@using System.Globalization
+@model RazorDemoViewModel
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    // code block: plain C#
+    ViewData["Title"] = "Razor syntax";
+    int totalCredits = 0;
+    foreach (var c in Model.Courses) { totalCredits += c.Credits; }
+    string Ordinal(int n) => n + (n == 1 ? "st" : n == 2 ? "nd" : n == 3 ? "rd" : "th");   // local function
+}
+
+<h1>Welcome, @Model.StudentName!</h1>                    @* implicit expression *@
+<p>You are in the @Ordinal(Model.Semester) semester.</p>
+<p>Credits next year: @(totalCredits + 3)</p>             @* explicit expression: needed for operators *@
+<p>Email: asha@example.com (Razor leaves e-mail addresses alone); literal at-sign: @@</p>
+<p>Today: @DateTime.Now.ToString("D", CultureInfo.InvariantCulture), environment: @Env.EnvironmentName</p>
+
+@if (Model.Semester >= 7)
+{
+    <p>You can choose electives.</p>
+}
+else if (Model.Semester == 6)
+{
+    <p>One more semester before electives.</p>
+}
+else
+{
+    <text>Core courses only.</text>                       @* <text> outputs plain text without a tag *@
+}
+
+<table>
+    <tr><th>#</th><th>Code</th><th>Title</th><th>Type</th></tr>
+    @for (int i = 0; i < Model.Courses.Count; i++)
+    {
+        var c = Model.Courses[i];
+        <tr class="@(c.IsElective ? "elective" : null)">     @* null attribute value -> attribute omitted *@
+            <td>@(i + 1)</td>
+            <td>@c.Code</td>
+            <td>@c.Title</td>
+            <td>
+                @switch (c.Credits)
+                {
+                    case 3: <span>Theory + Lab</span> break;
+                    default: <span>Other</span> break;
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<h2>Encoding</h2>
+<p>Encoded (safe): @Model.Comment</p>                      @* rendered as &lt;script&gt;... *@
+<p>Raw (dangerous with user input!): @Html.Raw("<strong>trusted markup only</strong>")</p>
+
+<h2>Partial view per course</h2>
+@foreach (var c in Model.Courses)
+{
+    <partial name="_CourseCard" model="c" />
+}

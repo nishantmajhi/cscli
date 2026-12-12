@@ -1,0 +1,64 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Lists
+  Ordered (ol) lists with type/start/reversed, unordered (ul) lists, definition
+  (dl/dt/dd) lists and nested lists.
+  Run: open this file in a web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Lists</title>
+</head>
+<body>
+    <h1>Lists</h1>
+
+    <h2>Ordered lists (ol)</h2>
+    <ol>
+        <li>Default numbering 1, 2, 3</li>
+        <li>Second item</li>
+        <li>Third item</li>
+    </ol>
+    <ol type="A"><li>type="A"</li><li>Second</li></ol>
+    <ol type="a"><li>type="a"</li><li>Second</li></ol>
+    <ol type="I"><li>type="I" (Roman)</li><li>Second</li></ol>
+    <ol type="i" start="4"><li>type="i" start="4"</li><li>Next</li></ol>
+    <ol reversed><li>reversed: counts down</li><li>Two</li><li>Three</li></ol>
+
+    <h2>Unordered lists (ul)</h2>
+    <ul>
+        <li>Default disc bullet</li>
+        <li>Second item</li>
+    </ul>
+    <ul style="list-style-type: square;"><li>Square bullet (CSS list-style-type)</li></ul>
+    <ul style="list-style-type: circle;"><li>Circle bullet</li></ul>
+    <ul style="list-style-type: none;"><li>No bullet</li></ul>
+
+    <h2>Definition (description) list (dl)</h2>
+    <dl>
+        <dt>HTML</dt>
+        <dd>HyperText Markup Language: structure of web pages.</dd>
+        <dt>CSS</dt>
+        <dd>Cascading Style Sheets: presentation of web pages.</dd>
+        <dt>JavaScript</dt>
+        <dd>Client side scripting language: behaviour of web pages.</dd>
+    </dl>
+
+    <h2>Nested list</h2>
+    <ul>
+        <li>BSc CSIT
+            <ol>
+                <li>Semester V
+                    <ul>
+                        <li>Web Technology</li>
+                        <li>Multimedia Computing</li>
+                    </ul>
+                </li>
+                <li>Semester VI</li>
+            </ol>
+        </li>
+        <li>BIT</li>
+    </ul>
+</body>
+</html>

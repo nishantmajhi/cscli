@@ -1,0 +1,28 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - External style sheet
+ * Linked from ../html/wt_inserting_css.html with <link rel="stylesheet">.
+ * Syntax: selector { property: value; property: value; }
+ * Run: open ../html/wt_inserting_css.html in a browser. */
+
+body {
+    font-family: Georgia, serif;
+    margin: 20px;
+}
+
+h1 {
+    color: navy;
+    border-bottom: 3px double navy;
+}
+
+h2 {
+    color: gray;          /* overridden by the internal sheet (comes later) */
+}
+
+.boxed {
+    border: 2px solid orange;
+    padding: 8px;
+}
+
+.imp {
+    color: purple !important;   /* !important beats even inline styles */
+}

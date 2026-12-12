@@ -1,0 +1,20 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - display helpers
+   Details view for StudentsController.Details using DisplayNameFor/DisplayFor.
+   Save as Views/Students/Details.cshtml (pairs with c#/nc_student_mvc.cs). *@
+@model Student
+@{
+    ViewData["Title"] = "Student details";
+}
+
+<h1>@Model.Name</h1>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Email)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Program)</dt>
+    <dd class="col-sm-9">@Model.Program, semester @Model.Semester</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DateOfBirth)</dt>
+    <dd class="col-sm-9">@Model.DateOfBirth.ToString("yyyy-MM-dd")</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+<a asp-action="Index">Back to list</a>

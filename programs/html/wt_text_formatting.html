@@ -1,0 +1,49 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Formatting, spacing and text phrases
+  Demonstrates b, i, small, sup, sub, pre, br, span, strong, em, tt/code, mark,
+  del, ins, abbr, blockquote and q.
+  Run: open this file in a web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Formatting</title>
+</head>
+<body>
+    <h1>Text Formatting Elements</h1>
+
+    <h2>Physical formatting</h2>
+    <p><b>Bold text</b> using &lt;b&gt;</p>
+    <p><i>Italic text</i> using &lt;i&gt;</p>
+    <p>Normal text and <small>small text</small> using &lt;small&gt;</p>
+    <p>Superscript: x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup></p>
+    <p>Subscript: H<sub>2</sub>O and CO<sub>2</sub></p>
+    <p><u>Underlined</u> and <s>struck through</s></p>
+
+    <h2>Spacing: pre and br</h2>
+    <pre>
+  pre keeps    spaces
+      and line
+          breaks exactly as typed.
+    </pre>
+    <p>Roses are red,<br>Violets are blue,<br>br breaks a line<br>without a new paragraph.</p>
+
+    <h2>Text phrases (logical formatting)</h2>
+    <p><strong>strong</strong> means important (usually shown bold).</p>
+    <p><em>em</em> means emphasis (usually shown italic).</p>
+    <p><tt>tt</tt> is teletype text (obsolete in HTML5; use <code>code</code> or <kbd>kbd</kbd>).</p>
+    <p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy. Output: <samp>File saved</samp>. Variable: <var>x</var></p>
+    <p>A <span style="color: red;">span</span> is an inline container for styling part of a line.</p>
+    <p><mark>Highlighted</mark>, <del>deleted</del> and <ins>inserted</ins> text.</p>
+    <p><abbr title="HyperText Markup Language">HTML</abbr> (hover to see the full form).</p>
+
+    <h2>Quotations</h2>
+    <blockquote cite="https://www.w3.org/">
+        The Web is for everyone. (blockquote = long, block quotation)
+    </blockquote>
+    <p>He said <q>inline quotes get quotation marks automatically</q>.</p>
+    <address>Written by: Student, Kathmandu, Nepal</address>
+</body>
+</html>

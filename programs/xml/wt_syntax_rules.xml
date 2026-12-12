@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Syntax rules for creating an XML document
+  One root element, every tag closed, case-sensitive names, proper nesting,
+  quoted attribute values, predefined entities, CDATA sections, comments,
+  processing instructions, empty elements, and element-vs-attribute choices.
+  Check well-formedness: xmllint -noout wt_syntax_rules.xml
+-->
+<library>
+    <!-- Rule: exactly ONE root element (library) contains everything else -->
+
+    <!-- Rule: tags are case-sensitive: <Book> ... </book> would be an error -->
+    <book isbn="978-0-13-110362-7">           <!-- Rule: attribute values must be quoted -->
+        <title>The C Programming Language</title>
+        <!-- Rule: elements must nest properly: <b><i>..</i></b>, never <b><i>..</b></i> -->
+        <authors><author>Kernighan</author><author>Ritchie</author></authors>
+        <available/>                           <!-- Rule: empty element written as <tag/> -->
+    </book>
+
+    <!-- Data as an attribute vs data as an element: both are well-formed -->
+    <book isbn="978-1-118-00818-8" lang="en">
+        <title>HTML and CSS</title>
+        <lang>en</lang>
+    </book>
+
+    <!-- The five predefined entities: &lt; &gt; &amp; &apos; &quot; -->
+    <formula>if (a &lt; b &amp;&amp; c &gt; d) print(&quot;ok&quot;) &apos;done&apos;</formula>
+
+    <!-- CDATA: text the parser must NOT interpret (no need to escape < and &) -->
+    <code><![CDATA[
+        if (a < b && c > d) {
+            document.write("<p>Hello</p>");
+        }
+    ]]></code>
+
+    <!-- Processing instruction: information for an application -->
+    <?php-indexer index="true"?>
+
+    <!-- Whitespace inside elements is preserved and passed to the application -->
+    <poem>Roses   are   red</poem>
+
+    <!-- Character references -->
+    <symbols>&#169; &#x20B9; &#8364;</symbols>
+</library>

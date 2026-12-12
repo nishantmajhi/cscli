@@ -1,0 +1,128 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Built-in objects: the Form object
+  Accessing forms and their elements with document.forms and form.elements, reading and
+  setting text, radio, checkbox, select (single and multiple) and textarea values,
+  adding/removing select options, enabling/disabling fields, FormData, reset and submit.
+  Run: open in a browser. Nothing is sent: the submit handler shows the data instead.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Form Object</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        fieldset { max-width: 560px; margin-bottom: 10px; }
+        pre { background: #f4f4f4; padding: 8px; max-width: 560px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Working with forms in JavaScript</h1>
+    <form name="order" id="orderForm" action="#">
+        <fieldset>
+            <legend>Customer</legend>
+            Name: <input type="text" name="customer" value="Sita">
+            Qty: <input type="number" name="qty" value="1" min="1" max="10">
+        </fieldset>
+        <fieldset>
+            <legend>Size (radio)</legend>
+            <label><input type="radio" name="size" value="S"> Small</label>
+            <label><input type="radio" name="size" value="M" checked> Medium</label>
+            <label><input type="radio" name="size" value="L"> Large</label>
+        </fieldset>
+        <fieldset>
+            <legend>Extras (checkboxes)</legend>
+            <label><input type="checkbox" name="extras" value="gift"> Gift wrap</label>
+            <label><input type="checkbox" name="extras" value="express"> Express delivery</label>
+            <label><input type="checkbox" name="agree" id="agree"> I agree to the terms</label>
+        </fieldset>
+        <fieldset>
+            <legend>Select boxes</legend>
+            City: <select name="city">
+                <option value="ktm">Kathmandu</option>
+                <option value="pkr" selected>Pokhara</option>
+                <option value="brt">Biratnagar</option>
+            </select>
+            <button type="button" id="addCity">Add "Butwal"</button>
+            <button type="button" id="removeCity">Remove last</button><br><br>
+            Payment (multiple): <select name="pay" multiple size="3">
+                <option>Cash</option><option selected>eSewa</option><option>Khalti</option>
+            </select>
+        </fieldset>
+        <fieldset>
+            <legend>Notes</legend>
+            <textarea name="notes" rows="2" cols="50">Call before delivery</textarea>
+        </fieldset>
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+        <button type="reset">Reset</button>
+        <button type="button" id="fill">Fill with sample values</button>
+    </form>
+    <h2>Output</h2>
+    <pre id="out"></pre>
+
+    <script>
+        // Three ways to reach the same form
+        const f = document.forms["order"];                       // by name
+        console.log(f === document.forms[0], f === document.getElementById("orderForm"));
+        const out = document.getElementById("out");
+
+        function describe() {
+            const el = f.elements;                               // the HTMLFormControlsCollection
+            const size = f.querySelector('input[name="size"]:checked');
+            const extras = [...f.querySelectorAll('input[name="extras"]:checked')].map(c => c.value);
+            const city = f.city;                                 // a named element is a property of the form
+            const pays = [...f.pay.selectedOptions].map(o => o.text);
+            return [
+                `form.name = ${f.name}, elements.length = ${el.length}, method = ${f.method}`,
+                `customer.value = "${el.customer.value}" (string), qty.valueAsNumber = ${el.qty.valueAsNumber}`,
+                `size (checked radio) = ${size ? size.value : "none"}  | RadioNodeList value = ${f.size.value}`,
+                `extras = [${extras}]  | agree.checked = ${f.agree.checked}`,
+                `city.value = ${city.value}, selectedIndex = ${city.selectedIndex}, text = ${city.options[city.selectedIndex].text}, options = ${city.options.length}`,
+                `pay (multiple) = [${pays}]`,
+                `notes = "${f.notes.value}"`,
+            ].join("\n");
+        }
+        out.textContent = describe();
+
+        // Change events: enable the submit button only when the terms box is ticked
+        f.agree.addEventListener("change", e => { document.getElementById("submitBtn").disabled = !e.target.checked; });
+        f.addEventListener("input", () => out.textContent = describe());
+        f.addEventListener("change", () => out.textContent = describe());
+
+        // Add / remove options with the Option constructor
+        document.getElementById("addCity").onclick = () => {
+            f.city.add(new Option("Butwal", "btw", false, true));   // text, value, defaultSelected, selected
+            out.textContent = describe();
+        };
+        document.getElementById("removeCity").onclick = () => {
+            if (f.city.options.length > 1) f.city.remove(f.city.options.length - 1);
+            out.textContent = describe();
+        };
+
+        // Set values from code
+        document.getElementById("fill").onclick = () => {
+            f.customer.value = "Ram Bahadur";
+            f.qty.value = 3;
+            f.size.value = "L";                                  // checks the radio with value L
+            f.querySelectorAll('input[name="extras"]').forEach(c => c.checked = true);
+            f.city.value = "ktm";
+            [...f.pay.options].forEach(o => o.selected = o.text !== "Cash");
+            f.notes.value = "Leave at the gate";
+            out.textContent = describe();
+        };
+
+        // Reset restores the values written in the HTML
+        f.addEventListener("reset", () => setTimeout(() => out.textContent = "After reset:\n" + describe(), 0));
+
+        // Submit: stop the real submission and show what would be sent (FormData)
+        f.addEventListener("submit", e => {
+            e.preventDefault();
+            const data = new FormData(f);
+            const pairs = [...data.entries()].map(([k, v]) => `${k}=${v}`);
+            out.textContent = "Would submit (FormData):\n" + pairs.join("\n") +
+                "\n\nAs a query string: " + new URLSearchParams(data).toString();
+        });
+    </script>
+</body>
+</html>

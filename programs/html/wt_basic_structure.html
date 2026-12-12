@@ -1,0 +1,48 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Elements of an HTML document
+  Shows the skeleton of an HTML5 page (doctype, html, head, body), elements vs
+  attributes, headings h1-h6, paragraphs, div, comments and the lang/title attributes.
+  Run: open this file in any web browser (double-click, or: xdg-open wt_basic_structure.html)
+-->
+<!DOCTYPE html>
+<html lang="en">              <!-- root element; lang is an attribute -->
+<head>                        <!-- head = information ABOUT the page -->
+    <meta charset="UTF-8">
+    <title>Basic Structure of an HTML Document</title>
+</head>
+<body>                        <!-- body = what the user sees -->
+
+    <!-- Headings: h1 is the most important, h6 the least -->
+    <h1>Heading level 1</h1>
+    <h2>Heading level 2</h2>
+    <h3>Heading level 3</h3>
+    <h4>Heading level 4</h4>
+    <h5>Heading level 5</h5>
+    <h6>Heading level 6</h6>
+
+    <!-- A paragraph. Extra   spaces and
+         line breaks in the source are collapsed into one space. -->
+    <p>This is a paragraph.   Extra    spaces and
+       new lines in the source code are ignored by the browser.</p>
+
+    <!-- An element = start tag + content + end tag.
+         Attributes go inside the start tag as name="value" pairs. -->
+    <p title="Tooltip text from the title attribute" align="center">
+        Hover over this paragraph to see its <b>title</b> attribute.
+    </p>
+
+    <!-- div: a generic block-level container used to group content -->
+    <div style="border: 1px solid gray; padding: 8px;">
+        <h3>Inside a div</h3>
+        <p>A div groups elements so they can be styled or scripted together.</p>
+    </div>
+
+    <!-- Empty (void) elements have no end tag -->
+    <hr>
+    <p>Line one<br>Line two after a &lt;br&gt; (void element)</p>
+
+    <!-- Character entities for reserved characters -->
+    <p>Entities: &lt; &gt; &amp; &quot; &copy; &nbsp;&nbsp;(two non-breaking spaces)</p>
+</body>
+</html>

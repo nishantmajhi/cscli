@@ -1,0 +1,52 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Audio and Video elements
+  The audio and video tags with controls, multiple source formats, poster,
+  loop/muted/autoplay attributes, track captions, and JavaScript control.
+  Run: open in a browser. Uses public sample media from the internet (needs network).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio and Video</title>
+</head>
+<body>
+    <h1>Audio</h1>
+    <!-- The browser plays the first <source> whose format it supports -->
+    <audio controls preload="metadata">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+        <source src="sound.ogg" type="audio/ogg">
+        Your browser does not support the audio element.  <!-- fallback text -->
+    </audio>
+
+    <h1>Video</h1>
+    <video id="vid" width="400" controls muted loop
+           poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225'%3E%3Crect width='400' height='225' fill='black'/%3E%3Ctext x='140' y='115' fill='white' font-size='20'%3EPoster image%3C/text%3E%3C/svg%3E">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+        <!-- <track kind="captions" src="captions_en.vtt" srclang="en" label="English"> -->
+        Your browser does not support the video element.
+    </video>
+
+    <h2>Controlling media with JavaScript</h2>
+    <button onclick="v.play()">Play</button>
+    <button onclick="v.pause()">Pause</button>
+    <button onclick="v.currentTime = 0">Restart</button>
+    <button onclick="v.width += 50">Bigger</button>
+    <button onclick="v.width -= 50">Smaller</button>
+    <p id="status">Time: 0.0 s</p>
+
+    <h2>Embedding a YouTube video (iframe)</h2>
+    <iframe width="400" height="225" src="https://www.youtube.com/embed/UB1O30fR-EE"
+            title="HTML crash course" allowfullscreen></iframe>
+
+    <script>
+        const v = document.getElementById("vid");
+        // timeupdate is a media event fired while the video plays
+        v.addEventListener("timeupdate", () => {
+            document.getElementById("status").textContent = "Time: " + v.currentTime.toFixed(1) + " s";
+        });
+    </script>
+</body>
+</html>

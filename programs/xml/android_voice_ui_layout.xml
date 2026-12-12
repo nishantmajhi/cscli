@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Unit 3: VUIs - text to speak, a speech-rate SeekBar, Speak and Listen buttons, and the recognised text
+  Layout for java/android_voice_ui.java.
+  Android Studio: save as app/src/main/res/layout/android_voice_ui_layout.xml
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/et_tts_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Text to speak"
+        android:inputType="textMultiLine"
+        android:text="Welcome to Mobile Application Development" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Speech rate" />
+
+    <SeekBar
+        android:id="@+id/sb_tts_rate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="10"
+        android:progress="5" />
+
+    <Button
+        android:id="@+id/btn_speak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Speak (text to speech)" />
+
+    <Button
+        android:id="@+id/btn_listen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Listen (speech to text)" />
+
+    <TextView
+        android:id="@+id/tv_heard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="18sp" />
+</LinearLayout>

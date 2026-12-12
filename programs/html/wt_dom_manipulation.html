@@ -1,0 +1,110 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Built-in DOM object
+  Selecting elements (getElementById, querySelector(All), getElementsByClassName),
+  changing text/HTML/attributes/styles/classes, creating, inserting, cloning and
+  removing nodes, traversing parents/children, and a dynamic to-do list.
+  Run: open in a browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation</title>
+    <style>
+        .highlight { background: yellow; }
+        .done { text-decoration: line-through; color: gray; }
+        li { cursor: pointer; margin: 3px 0; }
+        li button { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1 id="heading">DOM Manipulation</h1>
+    <p class="para">Paragraph one</p>
+    <p class="para">Paragraph two</p>
+    <img id="pic" alt="square" width="80" height="80"
+         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='red'/%3E%3C/svg%3E">
+
+    <p>
+        <button onclick="changeText()">Change text</button>
+        <button onclick="changeStyle()">Change style</button>
+        <button onclick="toggleClass()">Toggle class</button>
+        <button onclick="changeAttr()">Change image attribute</button>
+        <button onclick="traverse()">Traverse</button>
+    </p>
+    <pre id="info"></pre>
+
+    <h2>To-do list (create / remove elements)</h2>
+    <input id="task" placeholder="New task">
+    <button onclick="addTask()">Add</button>
+    <ul id="list"></ul>
+    <p id="count">0 tasks</p>
+
+    <script>
+        // ---- Selecting and changing ----
+        function changeText() {
+            document.getElementById("heading").textContent = "Heading changed by textContent";
+            // innerHTML parses HTML; only use it with trusted content
+            document.querySelector(".para").innerHTML = "Paragraph with <b>bold</b> via innerHTML";
+        }
+        function changeStyle() {
+            for (const p of document.querySelectorAll(".para")) {   // NodeList of all matches
+                p.style.color = "white";
+                p.style.backgroundColor = "teal";                    // CSS background-color -> backgroundColor
+                p.style.padding = "5px";
+            }
+        }
+        function toggleClass() {
+            const items = document.getElementsByClassName("para");  // live HTMLCollection
+            for (let i = 0; i < items.length; i++) items[i].classList.toggle("highlight");
+        }
+        function changeAttr() {
+            const img = document.getElementById("pic");
+            const isRed = img.getAttribute("src").includes("red");
+            img.setAttribute("src", img.src.replace(isRed ? "red" : "blue", isRed ? "blue" : "red"));
+            img.alt = isRed ? "blue square" : "red square";
+            img.width = isRed ? 120 : 80;
+        }
+        function traverse() {
+            const h = document.getElementById("heading");
+            document.getElementById("info").textContent =
+                "heading.parentNode       = <" + h.parentNode.nodeName.toLowerCase() + ">\n" +
+                "heading.nextElementSibling = <" + h.nextElementSibling.nodeName.toLowerCase() + "> " +
+                h.nextElementSibling.textContent + "\n" +
+                "body.children.length     = " + document.body.children.length + "\n" +
+                "document.title           = " + document.title;
+        }
+
+        // ---- Creating and removing nodes ----
+        function addTask() {
+            const input = document.getElementById("task");
+            const text = input.value.trim();
+            if (!text) { alert("Enter a task first"); return; }
+
+            const li = document.createElement("li");             // new element node
+            li.appendChild(document.createTextNode(text));       // new text node
+            li.addEventListener("click", () => li.classList.toggle("done"));
+
+            const del = document.createElement("button");
+            del.textContent = "Delete";
+            del.addEventListener("click", e => {
+                e.stopPropagation();                             // do not also toggle "done"
+                li.remove();                                     // or list.removeChild(li)
+                updateCount();
+            });
+            li.appendChild(del);
+
+            const list = document.getElementById("list");
+            list.insertBefore(li, list.firstChild);              // newest on top
+            input.value = "";
+            input.focus();
+            updateCount();
+        }
+        function updateCount() {
+            const n = document.getElementById("list").children.length;
+            document.getElementById("count").textContent = n + (n === 1 ? " task" : " tasks");
+        }
+        document.getElementById("task").addEventListener("keyup", e => { if (e.key === "Enter") addTask(); });
+    </script>
+</body>
+</html>

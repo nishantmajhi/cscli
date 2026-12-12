@@ -1,0 +1,38 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Inserting CSS: inline, internal, external
+  The three ways to add CSS and the cascade order between them
+  (inline > internal/external by source order > browser default).
+  Run: open in a browser; needs ../css/wt_inserting_css.css next to this folder.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inserting CSS</title>
+
+    <!-- 1. EXTERNAL style sheet: a separate .css file shared by many pages -->
+    <link rel="stylesheet" href="../css/wt_inserting_css.css">
+
+    <!-- 2. INTERNAL (embedded) style sheet: applies to this page only.
+            It comes after the <link>, so for equal specificity it wins. -->
+    <style>
+        h2 { color: darkgreen; }
+        .note { background: #ffffcc; padding: 6px; }
+    </style>
+</head>
+<body>
+    <h1>External style: this heading is styled by wt_inserting_css.css</h1>
+
+    <h2>Internal style: green, from the &lt;style&gt; element</h2>
+
+    <!-- 3. INLINE style: style attribute on one element; highest priority -->
+    <h2 style="color: crimson;">Inline style overrides the internal green</h2>
+
+    <p class="note">Class rule from the internal sheet.</p>
+    <p class="boxed">Class rule from the external sheet.</p>
+    <p class="boxed" style="border-color: blue;">External class + inline override of border colour.</p>
+    <p class="imp">This paragraph uses !important in the external file, so even the inline style loses:</p>
+    <p class="imp" style="color: green;">I am still purple (the inline green loses to !important).</p>
+</body>
+</html>

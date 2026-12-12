@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - XSD simple types, XSD attributes, XSD complex types
+  Target-namespace schema showing: restrictions (pattern, enumeration, length,
+  min/max), list and union types, attribute groups, xs:all and xs:choice,
+  complex type extension (inheritance) and an empty element with attributes.
+  Validate: xmllint -noout -schema wt_employees.xsd wt_employees.xml
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://example.com/hr"
+           targetNamespace="http://example.com/hr"
+           elementFormDefault="qualified">
+
+    <!-- ===== Simple types ===== -->
+    <xs:simpleType name="empIdType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="E[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="nameType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2"/>
+            <xs:maxLength value="30"/>
+            <xs:whiteSpace value="collapse"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="genderType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="M"/>
+            <xs:enumeration value="F"/>
+            <xs:enumeration value="O"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="salaryType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="15000"/>
+            <xs:maxInclusive value="500000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="phoneType">
+        <xs:restriction base="xs:string">
+            <xs:length value="10"/>
+            <xs:pattern value="9[678][0-9]{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- list type: whitespace-separated values, e.g. "php java sql" -->
+    <xs:simpleType name="skillListType">
+        <xs:list itemType="xs:NMTOKEN"/>
+    </xs:simpleType>
+
+    <!-- union type: either a number of days or the word "unlimited" -->
+    <xs:simpleType name="leaveType">
+        <xs:union memberTypes="xs:positiveInteger">
+            <xs:simpleType>
+                <xs:restriction base="xs:string"><xs:enumeration value="unlimited"/></xs:restriction>
+            </xs:simpleType>
+        </xs:union>
+    </xs:simpleType>
+
+    <!-- ===== Attribute group (reusable set of attributes) ===== -->
+    <xs:attributeGroup name="auditAttrs">
+        <xs:attribute name="created" type="xs:date" use="required"/>
+        <xs:attribute name="active" type="xs:boolean" default="true"/>
+    </xs:attributeGroup>
+
+    <!-- ===== Complex types ===== -->
+    <xs:complexType name="addressType">
+        <xs:all>                               <!-- any order, each at most once -->
+            <xs:element name="city" type="xs:string"/>
+            <xs:element name="district" type="xs:string"/>
+            <xs:element name="ward" type="xs:positiveInteger" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+
+    <xs:complexType name="personType">
+        <xs:sequence>                          <!-- fixed order -->
+            <xs:element name="name" type="nameType"/>
+            <xs:element name="gender" type="genderType"/>
+            <xs:element name="dob" type="xs:date"/>
+            <xs:choice>                        <!-- exactly one of these -->
+                <xs:element name="phone" type="phoneType"/>
+                <xs:element name="email" type="xs:string"/>
+            </xs:choice>
+            <xs:element name="address" type="addressType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Inheritance: employee = person + extra elements and attributes -->
+    <xs:complexType name="employeeType">
+        <xs:complexContent>
+            <xs:extension base="personType">
+                <xs:sequence>
+                    <xs:element name="salary" type="salaryType"/>
+                    <xs:element name="skills" type="skillListType" minOccurs="0"/>
+                    <xs:element name="leave" type="leaveType"/>
+                    <xs:element name="badge" minOccurs="0">     <!-- empty element, attributes only -->
+                        <xs:complexType>
+                            <xs:attribute name="color" type="xs:string" use="required"/>
+                        </xs:complexType>
+                    </xs:element>
+                </xs:sequence>
+                <xs:attribute name="id" type="empIdType" use="required"/>
+                <xs:attribute name="dept" type="xs:string" fixed="IT"/>
+                <xs:attributeGroup ref="auditAttrs"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:element name="employees">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="employee" type="employeeType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

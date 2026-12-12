@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Google Play Service (GPS) - a button and a text view for the current location
+  Layout for java/android_gps_location.java.
+  Android Studio: save as app/src/main/res/layout/android_gps_location_layout.xml
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/btn_locate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Get my location" />
+
+    <TextView
+        android:id="@+id/tv_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="18sp" />
+</LinearLayout>

@@ -1,0 +1,50 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Anchors and the image element
+  Absolute/relative links, target="_blank", bookmarks (#id), mailto/tel links,
+  download, images with alt/width/height, image as link, and an image map.
+  Run: open this file in a web browser (the images are inline SVG data URLs, so no files are needed).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Links and Images</title>
+</head>
+<body>
+    <h1 id="top">Anchors (links)</h1>
+    <ul>
+        <li><a href="https://www.w3schools.com">Absolute URL</a></li>
+        <li><a href="wt_lists.html">Relative URL (another page in this folder)</a></li>
+        <li><a href="https://tu.edu.np" target="_blank" rel="noopener">Open in a new tab (target="_blank")</a></li>
+        <li><a href="#images">Jump to the Images section (bookmark)</a></li>
+        <li><a href="mailto:info@example.com?subject=Hello">Send e-mail (mailto:)</a></li>
+        <li><a href="tel:+9771234567">Call (tel:)</a></li>
+        <li><a href="data:text/plain,Hello%20from%20a%20download%20link" download="hello.txt">Download a file</a></li>
+    </ul>
+
+    <p style="margin-bottom: 600px;">Scroll down...</p>
+
+    <h1 id="images">Image element</h1>
+    <!-- src = image location, alt = text shown if image cannot load (and read by screen readers) -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect width='200' height='100' fill='teal'/%3E%3Ctext x='40' y='60' fill='white' font-size='24'%3EImage%3C/text%3E%3C/svg%3E"
+         alt="A teal rectangle with the word Image" width="200" height="100" title="Tooltip">
+
+    <p>Broken image shows its alt text:
+        <img src="does_not_exist.png" alt="[missing picture]"></p>
+
+    <p>Image used as a link:
+        <a href="#top"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='orange'/%3E%3C/svg%3E"
+            alt="Back to top" width="60" height="60"></a> (click the circle to go back to top)</p>
+
+    <h2>Image map</h2>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='100'%3E%3Crect width='150' height='100' fill='red'/%3E%3Crect x='150' width='150' height='100' fill='blue'/%3E%3C/svg%3E"
+         alt="Red and blue halves" usemap="#halves" width="300" height="100">
+    <map name="halves">
+        <area shape="rect" coords="0,0,150,100" href="#top" alt="Red half - go to top">
+        <area shape="rect" coords="150,0,300,100" href="wt_tables.html" alt="Blue half - tables page">
+    </map>
+
+    <p><a href="#top">Back to top</a></p>
+</body>
+</html>

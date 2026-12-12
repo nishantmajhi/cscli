@@ -1,0 +1,49 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - Flexbox (one-dimensional layout)
+ * The parent gets display:flex; its direct children become flex items.
+ * Run: open ../html/wt_flexbox.html in a browser. */
+
+body { font-family: sans-serif; margin: 0; }
+h1, h2, p { margin-left: 20px; }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;   /* logo left, menu right */
+    align-items: center;              /* vertical centring */
+    background: #2c3e50;
+    color: #fff;
+    padding: 10px 20px;
+}
+.menu { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+
+.flex-container {
+    display: flex;
+    flex-direction: row;          /* main axis */
+    justify-content: flex-start;  /* alignment on the main axis */
+    align-items: stretch;         /* alignment on the cross axis */
+    flex-wrap: nowrap;
+    gap: 10px;
+    height: 260px;
+    margin: 0 20px;
+    background: #ecf0f1;
+    border: 2px solid #999;
+}
+.item { background: #3498db; color: #fff; padding: 20px; min-width: 60px; font-size: 1.5em; }
+.tall { padding-top: 50px; }
+
+.row { display: flex; margin: 0 20px; gap: 6px; }
+.row > div { padding: 15px; color: #fff; }
+.grow1 { flex: 1; background: #16a085; }
+.grow2 { flex: 2; background: #8e44ad; }
+.first { order: -1; background: #d35400; }
+
+.cards { display: flex; flex-wrap: wrap; gap: 15px; margin: 0 20px 20px; }
+.card {
+    flex: 1 1 200px;     /* grow, shrink, basis: at least ~200px, wrap when narrower */
+    height: 100px;
+    background: #f39c12;
+    display: flex;       /* nested flex to centre the text */
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}

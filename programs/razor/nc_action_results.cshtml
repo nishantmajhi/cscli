@@ -1,0 +1,26 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - ViewData, ViewBag and a strongly typed model
+   View for DemoController.Index: lists links to each action-result demo.
+   Save as Views/Demo/Index.cshtml (pairs with c#/nc_action_results.cs). *@
+@model string[]
+
+<h1>@ViewData["Title"]</h1>
+<p>Rendered at @ViewBag.ServerTime.ToString("HH:mm:ss")</p>
+
+<ul>
+    @foreach (var kind in Model)
+    {
+        <li>@kind</li>
+    }
+</ul>
+
+<ul>
+    <li><a asp-action="Text">ContentResult (text)</a></li>
+    <li><a asp-action="Data">JsonResult</a></li>
+    <li><a asp-action="Download">FileResult</a></li>
+    <li><a asp-action="Go">RedirectToAction</a></li>
+    <li><a asp-action="Item" asp-route-id="5">Ok (id=5)</a>,
+        <a asp-action="Item" asp-route-id="500">NotFound (id=500)</a>,
+        <a asp-action="Item" asp-route-id="0">BadRequest (id=0)</a></li>
+    <li><a asp-action="Teapot">StatusCode 418</a></li>
+</ul>

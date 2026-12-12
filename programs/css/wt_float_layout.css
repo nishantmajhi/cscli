@@ -1,0 +1,25 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - Positioning: Float and clear
+ * float: left | right | none;   clear: left | right | both;
+ * Run: open ../html/wt_float_layout.html in a browser. */
+
+body { font-family: sans-serif; margin: 20px; }
+
+.float-left { float: left; margin: 0 12px 6px 0; }
+.clear { clear: both; }
+
+.parent { border: 3px solid #333; background: #eef; margin-bottom: 10px; }
+.child  { float: left; width: 100px; height: 60px; margin: 5px; background: orange; }
+
+/* clearfix: a pseudo-element after the floats clears them so the parent wraps them */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.page    { width: 100%; }
+.header, .footer { background: #234; color: #fff; padding: 10px; }
+.sidebar { float: left; width: 25%; height: 150px; background: #f5deb3; padding: 10px; box-sizing: border-box; }
+.main    { float: left; width: 75%; height: 150px; background: #fff8dc; padding: 10px; box-sizing: border-box; }
+.footer  { clear: both; }

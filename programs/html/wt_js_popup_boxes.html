@@ -1,0 +1,59 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Structure of a JS program, popup boxes
+  Where script tags go (head, body, external file), and the three popup boxes:
+  alert(), confirm() (returns true/false) and prompt() (returns a string or null).
+  Run: open in a browser and click the buttons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Popup Boxes</title>
+    <script>
+        // Script in the head: functions are defined here and called later by events.
+        function showAlert() {
+            alert("Hello! alert() only shows a message and an OK button.");
+        }
+
+        function showConfirm() {
+            const ok = confirm("Do you want to delete the file?");   // true = OK, false = Cancel
+            document.getElementById("out").textContent =
+                ok ? "You pressed OK (confirm returned true)" : "You pressed Cancel (confirm returned false)";
+        }
+
+        function showPrompt() {
+            const name = prompt("Enter your name:", "Student");       // second argument = default value
+            const out = document.getElementById("out");
+            if (name === null) out.textContent = "You cancelled the prompt (returned null)";
+            else if (name.trim() === "") out.textContent = "You entered nothing";
+            else out.textContent = "Welcome, " + name + "!";
+        }
+
+        function addNumbers() {
+            // prompt returns text, so convert with Number() / parseFloat()
+            const a = Number(prompt("First number:", "5"));
+            const b = Number(prompt("Second number:", "7"));
+            if (isNaN(a) || isNaN(b)) alert("Please enter valid numbers");
+            else alert(a + " + " + b + " = " + (a + b));
+        }
+    </script>
+    <!-- External script would be: <script src="../javascript/some_file.js"></script> -->
+</head>
+<body>
+    <h1>Popup Boxes</h1>
+    <button onclick="showAlert()">alert()</button>
+    <button onclick="showConfirm()">confirm()</button>
+    <button onclick="showPrompt()">prompt()</button>
+    <button onclick="addNumbers()">Add two numbers</button>
+    <p id="out"></p>
+
+    <noscript>JavaScript is disabled in your browser.</noscript>
+
+    <script>
+        // Script at the end of the body runs after the elements above exist.
+        document.write("<p>document.write() output, written while the page loads.</p>");
+        console.log("Messages from console.log() appear in the browser DevTools console (F12).");
+    </script>
+</body>
+</html>

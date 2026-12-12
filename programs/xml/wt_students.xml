@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - XML document validated by an external DTD
+  The structure rules live in wt_students.dtd (same folder).
+  Validate: xmllint -noout -valid wt_students.xml
+-->
+<!DOCTYPE students SYSTEM "wt_students.dtd">
+<students>
+    <student roll="r01" semester="V">
+        <name><first>Asha</first><last>Shrestha</last></name>
+        <email>asha@example.com</email>
+        <phone>9841000001</phone>
+        <subjects>
+            <subject code="CSC329">Web Technology</subject>
+            <subject code="CSC330">Multimedia Computing</subject>
+        </subjects>
+    </student>
+    <student roll="r02" semester="V" status="back">
+        <name><first>Bikash</first><last>Thapa</last></name>
+        <email>bikash@example.com</email>
+        <subjects>
+            <subject code="CSC329" credit="3">Web Technology</subject>
+        </subjects>
+    </student>
+</students>

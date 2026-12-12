@@ -1,0 +1,41 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - CSS Grid (two-dimensional layout)
+ * Rows AND columns are defined on the container; items are placed into cells.
+ * Run: open ../html/wt_grid.html in a browser. */
+
+body { font-family: sans-serif; margin: 20px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 equal columns; fr = fraction of free space */
+    grid-auto-rows: 80px;
+    gap: 10px;
+}
+.cell { background: #5dade2; color: #fff; padding: 10px; }
+.wide { grid-column: span 2; background: #2874a6; }       /* same as grid-column: 1 / 3 */
+.tall { grid-row: span 2; background: #1b4f72; }
+
+.layout {
+    display: grid;
+    grid-template-columns: 150px 1fr 150px;
+    grid-template-rows: 60px 200px 50px;
+    grid-template-areas:
+        "header header header"
+        "nav    main   aside"
+        "footer footer footer";
+    gap: 8px;
+}
+.layout > * { padding: 10px; color: #fff; }
+.layout header { grid-area: header; background: #6c3483; }
+.layout nav    { grid-area: nav;    background: #a569bd; }
+.layout main   { grid-area: main;   background: #af7ac5; }
+.layout aside  { grid-area: aside;  background: #a569bd; }
+.layout footer { grid-area: footer; background: #6c3483; }
+
+.gallery {
+    display: grid;
+    /* as many 120px+ columns as fit; stretch them to fill the row */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+.gallery div { background: #58d68d; height: 90px; display: grid; place-items: center; font-size: 1.5em; }

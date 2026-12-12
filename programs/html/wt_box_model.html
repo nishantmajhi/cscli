@@ -1,0 +1,43 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - CSS box model, display, padding, margin
+  content + padding + border + margin, box-sizing, margin collapsing, and the
+  display property (block, inline, inline-block, none). JavaScript prints the
+  measured sizes of each box.
+  Run: open in a browser; styles come from ../css/wt_box_model.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model</title>
+    <link rel="stylesheet" href="../css/wt_box_model.css">
+</head>
+<body>
+    <h1>The Box Model</h1>
+    <div class="box content-box" id="b1">content-box: width 200 + padding 2x20 + border 2x5 = 250px wide</div>
+    <div class="box border-box" id="b2">border-box: total width stays 200px</div>
+    <p id="sizes"></p>
+
+    <h2>Margin collapsing</h2>
+    <div class="collapse">margin-bottom: 30px</div>
+    <div class="collapse">margin-top: 30px &rarr; the gap is 30px, not 60px</div>
+
+    <h2>Display property</h2>
+    <p>Block elements start on a new line and take full width:</p>
+    <div class="block">block</div><div class="block">block</div>
+    <p>Inline elements flow in the line and ignore width/height:
+        <span class="inline">inline</span><span class="inline">inline</span></p>
+    <p>Inline-block flows in the line but respects width/height:
+        <span class="inline-block">inline-block</span><span class="inline-block">inline-block</span></p>
+    <p>display: none removes the element: [<span class="none">hidden</span>]
+       visibility: hidden keeps its space: [<span class="invisible">hidden</span>]</p>
+
+    <script>
+        // offsetWidth = content + padding + border (margin is outside)
+        const b1 = document.getElementById("b1"), b2 = document.getElementById("b2");
+        document.getElementById("sizes").textContent =
+            "Measured offsetWidth: content-box = " + b1.offsetWidth + "px, border-box = " + b2.offsetWidth + "px";
+    </script>
+</body>
+</html>

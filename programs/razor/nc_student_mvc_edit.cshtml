@@ -1,0 +1,41 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Models: Binding and Validations - edit form with hidden field
+   Edit form for StudentsController.Edit: the Id travels in a hidden input so
+   model binding can rebuild the full Student on POST.
+   Save as Views/Students/Edit.cshtml (pairs with c#/nc_student_mvc.cs). *@
+@model Student
+@{
+    ViewData["Title"] = "Edit student";
+}
+
+<h1>Edit @Model.Name</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+
+    <label asp-for="Program"></label>
+    <input asp-for="Program" class="form-control" />
+    <span asp-validation-for="Program" class="text-danger"></span>
+
+    <label asp-for="Semester"></label>
+    <input asp-for="Semester" class="form-control" />
+
+    <label asp-for="DateOfBirth"></label>
+    <input asp-for="DateOfBirth" class="form-control" />
+
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+    <a asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

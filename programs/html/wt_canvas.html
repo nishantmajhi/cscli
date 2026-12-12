@@ -1,0 +1,90 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - Canvas
+  Drawing on the HTML5 canvas with JavaScript: rectangles, lines, paths,
+  arcs, text, gradients, an animation loop and mouse drawing.
+  Run: open this file in a web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Canvas</title>
+    <style> canvas { border: 1px solid #000; display: block; margin: 8px 0; } </style>
+</head>
+<body>
+    <h1>Canvas drawing</h1>
+    <canvas id="shapes" width="500" height="250">Your browser does not support canvas.</canvas>
+
+    <h2>Animation (bouncing ball)</h2>
+    <canvas id="anim" width="500" height="150"></canvas>
+
+    <h2>Paint with the mouse</h2>
+    <canvas id="paint" width="500" height="200"></canvas>
+    <button onclick="clearPaint()">Clear</button>
+
+    <script>
+        // ---- 1. Static shapes ----
+        const c = document.getElementById("shapes");
+        const ctx = c.getContext("2d");          // 2D drawing context
+
+        ctx.fillStyle = "steelblue";
+        ctx.fillRect(20, 20, 100, 60);           // filled rectangle (x, y, w, h)
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(140, 20, 100, 60);        // outlined rectangle
+
+        ctx.beginPath();                         // a line
+        ctx.moveTo(20, 120);
+        ctx.lineTo(240, 120);
+        ctx.stroke();
+
+        ctx.beginPath();                         // a triangle as a closed path
+        ctx.moveTo(300, 80); ctx.lineTo(360, 20); ctx.lineTo(420, 80);
+        ctx.closePath();
+        ctx.fillStyle = "orange";
+        ctx.fill();
+
+        ctx.beginPath();                         // a circle: arc(x, y, r, start, end)
+        ctx.arc(80, 190, 40, 0, 2 * Math.PI);
+        ctx.fillStyle = "green";
+        ctx.fill();
+
+        const g = ctx.createLinearGradient(160, 150, 360, 150);   // gradient fill
+        g.addColorStop(0, "purple");
+        g.addColorStop(1, "yellow");
+        ctx.fillStyle = g;
+        ctx.fillRect(160, 150, 200, 80);
+
+        ctx.font = "24px Arial";                 // text
+        ctx.fillStyle = "black";
+        ctx.fillText("Canvas", 390, 200);
+
+        // ---- 2. Animation using requestAnimationFrame ----
+        const a = document.getElementById("anim").getContext("2d");
+        let x = 30, y = 30, dx = 3, dy = 2, r = 15;
+        function frame() {
+            a.clearRect(0, 0, 500, 150);
+            a.beginPath();
+            a.arc(x, y, r, 0, 2 * Math.PI);
+            a.fillStyle = "crimson";
+            a.fill();
+            if (x + dx > 500 - r || x + dx < r) dx = -dx;   // bounce on walls
+            if (y + dy > 150 - r || y + dy < r) dy = -dy;
+            x += dx; y += dy;
+            requestAnimationFrame(frame);
+        }
+        frame();
+
+        // ---- 3. Free-hand drawing with mouse events ----
+        const p = document.getElementById("paint");
+        const pc = p.getContext("2d");
+        let drawing = false;
+        p.addEventListener("mousedown", e => { drawing = true; pc.beginPath(); pc.moveTo(e.offsetX, e.offsetY); });
+        p.addEventListener("mousemove", e => { if (drawing) { pc.lineTo(e.offsetX, e.offsetY); pc.stroke(); } });
+        p.addEventListener("mouseup", () => drawing = false);
+        p.addEventListener("mouseleave", () => drawing = false);
+        function clearPaint() { pc.clearRect(0, 0, p.width, p.height); }
+    </script>
+</body>
+</html>

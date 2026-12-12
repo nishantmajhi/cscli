@@ -1,0 +1,94 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Basics of AJAX
+  Loads data from the server without reloading the page using (1) the classic
+  XMLHttpRequest object with readyState/status, (2) fetch() with promises and
+  async/await, and (3) a live search that POSTs to the server as you type.
+  Server side: ../php/wt_ajax_fetch.php (returns JSON).
+  Run: from the programs/ folder:  php -S localhost:8000
+       then open http://localhost:8000/html/wt_ajax_fetch.html
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX: XMLHttpRequest and fetch</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; margin-top: 8px; }
+        td, th { border: 1px solid #999; padding: 4px 10px; }
+        #status { color: gray; }
+    </style>
+</head>
+<body>
+    <h1>AJAX</h1>
+    <button onclick="loadXHR()">Load server time (XMLHttpRequest)</button>
+    <button onclick="loadFetch()">Load products (fetch + async/await)</button>
+    <p id="status"></p>
+    <div id="out"></div>
+
+    <h2>Live search (POST)</h2>
+    <input id="q" placeholder="Type a product name, e.g. lap" onkeyup="search(this.value)">
+    <ul id="suggest"></ul>
+
+    <script>
+        const SERVER = "../php/wt_ajax_fetch.php";
+        const setStatus = msg => document.getElementById("status").textContent = msg;
+
+        // ---- 1. XMLHttpRequest (the original AJAX object) ----
+        function loadXHR() {
+            const xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                // readyState: 0 unsent, 1 opened, 2 headers received, 3 loading, 4 done
+                setStatus("readyState = " + xhr.readyState);
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        const data = JSON.parse(xhr.responseText);
+                        document.getElementById("out").textContent = "Server time: " + data.time;
+                    } else {
+                        document.getElementById("out").textContent = "Error: HTTP " + xhr.status;
+                    }
+                }
+            };
+            xhr.open("GET", SERVER + "?action=time", true);   // true = asynchronous
+            xhr.send();
+        }
+
+        // ---- 2. fetch() returns a Promise; await waits for it ----
+        async function loadFetch() {
+            setStatus("Loading...");
+            try {
+                const response = await fetch(SERVER + "?action=products");
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const products = await response.json();
+                let html = "<table><tr><th>ID</th><th>Name</th><th>Price</th></tr>";
+                for (const p of products) {
+                    html += `<tr><td>${p.id}</td><td>${p.name}</td><td>Rs. ${p.price}</td></tr>`;
+                }
+                document.getElementById("out").innerHTML = html + "</table>";
+                setStatus("Loaded " + products.length + " products");
+            } catch (err) {
+                setStatus("Failed: " + err.message + " (are you running php -S?)");
+            }
+        }
+
+        // ---- 3. POST with fetch (form-encoded body) ----
+        function search(text) {
+            const list = document.getElementById("suggest");
+            if (text.trim() === "") { list.innerHTML = ""; return; }
+            fetch(SERVER, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "action=search&q=" + encodeURIComponent(text)
+            })
+                .then(r => r.json())
+                .then(names => {
+                    list.innerHTML = "";
+                    if (names.length === 0) list.innerHTML = "<li>No match</li>";
+                    names.forEach(n => { const li = document.createElement("li"); li.textContent = n; list.appendChild(li); });
+                })
+                .catch(err => setStatus("Search failed: " + err.message));
+        }
+    </script>
+</body>
+</html>

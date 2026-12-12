@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Well-formed XML document, elements, attributes, XML tree
+  A book catalogue used by the other wt_catalog.* files: styled by wt_catalog.xsl,
+  validated by wt_catalog.xsd, and parsed by ../html/wt_xml_domparser.html and ../php/wt_xml_*.php.
+  Check:     xmllint -noout wt_catalog.xml
+  Validate:  xmllint -noout -schema wt_catalog.xsd wt_catalog.xml
+  Transform: xsltproc wt_catalog.xsl wt_catalog.xml   (or open this file in a browser via a web server)
+  (The XML declaration must be the very first line, so this header comes after it.)
+-->
+<?xml-stylesheet type="text/xsl" href="wt_catalog.xsl"?>
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="wt_catalog.xsd">
+    <!-- Root element "catalog" contains book child elements: this nesting forms the XML tree -->
+    <book id="b101" category="programming">
+        <title lang="en">Learning PHP, MySQL &amp; JavaScript</title>
+        <author>Robin Nixon</author>
+        <year>2021</year>
+        <price currency="USD">49.99</price>
+        <stock>12</stock>
+    </book>
+    <book id="b102" category="web">
+        <title lang="en">HTML and CSS: Design and Build Websites</title>
+        <author>Jon Duckett</author>
+        <year>2011</year>
+        <price currency="USD">29.99</price>
+        <stock>0</stock>
+    </book>
+    <book id="b103" category="web">
+        <title lang="en">JavaScript and JQuery</title>
+        <author>Jon Duckett</author>
+        <year>2014</year>
+        <price currency="USD">34.50</price>
+        <stock>7</stock>
+    </book>
+    <book id="b104" category="xml">
+        <title lang="en">An Introduction to XML and Web Technologies</title>
+        <author>Anders Moller</author>
+        <author>Michael Schwartzbach</author>
+        <year>2006</year>
+        <price currency="USD">65.00</price>
+        <stock>3</stock>
+    </book>
+    <book id="b105" category="programming">
+        <title lang="en">PHP and MySQL Web Development</title>
+        <author>Luke Welling</author>
+        <year>2016</year>
+        <price currency="USD">44.95</price>
+        <stock>5</stock>
+    </book>
+</catalog>

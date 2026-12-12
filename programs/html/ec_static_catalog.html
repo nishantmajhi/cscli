@@ -1,0 +1,109 @@
+<!--
+  Course: CSC381 E-Commerce
+  Unit 4: Building E-commerce System - Building catalogs: a STATIC catalogue page
+  A hand-written HTML/CSS product catalogue with categories, product cards, prices and
+  "Buy" links. Every change (price, stock, new product) means editing this file: compare
+  with the database-driven catalogue in ../php/ec_store_catalog.php (dynamic catalogue).
+  Also used as input for ../php/ec_seo_page_analyzer.php. Run: open in a browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laptops and Accessories Online in Nepal | CSIT Mart</title>
+    <meta name="description" content="Buy laptops, mobiles and computer accessories online in Nepal. Genuine products, warranty and fast delivery in Kathmandu valley.">
+    <link rel="canonical" href="https://www.csitmart.example/">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #222; }
+        header { background: #1f3a60; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        header a { color: #fff; margin-left: 14px; text-decoration: none; }
+        main { max-width: 1050px; margin: auto; padding: 16px; }
+        .categories a { display: inline-block; margin: 4px 6px 4px 0; padding: 6px 12px; border: 1px solid #1f3a60; border-radius: 16px; color: #1f3a60; text-decoration: none; }
+        .categories a:hover { background: #1f3a60; color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; }
+        .card img { width: 100%; height: 140px; object-fit: cover; border-radius: 4px; background: #eef; }
+        .card h3 { font-size: 1rem; margin: 8px 0 4px; }
+        .price { color: #c0392b; font-weight: bold; font-size: 1.1rem; }
+        .old { text-decoration: line-through; color: #888; font-size: 0.85rem; margin-left: 6px; }
+        .badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #27ae60; color: #fff; align-self: flex-start; }
+        .badge.out { background: #999; }
+        .buy { margin-top: auto; text-align: center; background: #e67e22; color: #fff; padding: 8px; border-radius: 4px; text-decoration: none; }
+        .buy.disabled { background: #bbb; pointer-events: none; }
+        footer { text-align: center; color: #777; padding: 20px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>CSIT Mart</strong>
+        <nav><a href="#laptops">Laptops</a><a href="#accessories">Accessories</a><a href="ec_client_cart.html">Cart</a></nav>
+    </header>
+    <main>
+        <h1>Laptops and Accessories</h1>
+        <p class="categories"><a href="#laptops">Laptops (3)</a><a href="#accessories">Accessories (3)</a></p>
+
+        <section id="laptops">
+            <h2>Laptops</h2>
+            <div class="grid">
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23cfe0f5'/%3E%3Ctext x='60' y='75' font-size='16'%3ELaptop%3C/text%3E%3C/svg%3E" alt="Lenovo IdeaPad 3 laptop">
+                    <span class="badge">In stock</span>
+                    <h3>Lenovo IdeaPad 3</h3>
+                    <p>Core i5, 8 GB RAM, 512 GB SSD, 15.6" FHD</p>
+                    <p><span class="price">Rs. 72,000</span><span class="old">Rs. 78,000</span></p>
+                    <a class="buy" href="mailto:orders@csitmart.example?subject=Order%20Lenovo%20IdeaPad%203">Buy now</a>
+                </article>
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23d5f5cf'/%3E%3Ctext x='60' y='75' font-size='16'%3ELaptop%3C/text%3E%3C/svg%3E" alt="HP Pavilion 14 laptop">
+                    <span class="badge">In stock</span>
+                    <h3>HP Pavilion 14</h3>
+                    <p>Ryzen 7, 16 GB RAM, 1 TB SSD, 14" display</p>
+                    <p><span class="price">Rs. 98,000</span></p>
+                    <a class="buy" href="mailto:orders@csitmart.example?subject=Order%20HP%20Pavilion%2014">Buy now</a>
+                </article>
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23eeeeee'/%3E%3Ctext x='60' y='75' font-size='16'%3ELaptop%3C/text%3E%3C/svg%3E" alt="Acer Aspire 5 laptop">
+                    <span class="badge out">Out of stock</span>
+                    <h3>Acer Aspire 5</h3>
+                    <p>Core i3, 8 GB RAM, 256 GB SSD</p>
+                    <p><span class="price">Rs. 55,000</span></p>
+                    <a class="buy disabled" href="#" aria-disabled="true">Sold out</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="accessories">
+            <h2>Accessories</h2>
+            <div class="grid">
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23f5e6cf'/%3E%3Ctext x='65' y='75' font-size='16'%3EMouse%3C/text%3E%3C/svg%3E" alt="Wireless mouse">
+                    <span class="badge">In stock</span>
+                    <h3>Wireless Mouse</h3>
+                    <p>2.4 GHz, silent click, 18-month battery</p>
+                    <p><span class="price">Rs. 1,200</span></p>
+                    <a class="buy" href="mailto:orders@csitmart.example?subject=Order%20Wireless%20Mouse">Buy now</a>
+                </article>
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23f5cfe9'/%3E%3Ctext x='45' y='75' font-size='16'%3EKeyboard%3C/text%3E%3C/svg%3E" alt="Mechanical keyboard with RGB backlight">
+                    <span class="badge">In stock</span>
+                    <h3>Mechanical Keyboard</h3>
+                    <p>Blue switches, RGB backlight</p>
+                    <p><span class="price">Rs. 6,500</span></p>
+                    <a class="buy" href="mailto:orders@csitmart.example?subject=Order%20Mechanical%20Keyboard">Buy now</a>
+                </article>
+                <article class="card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23cff5f2'/%3E%3Ctext x='45' y='75' font-size='16'%3EBackpack%3C/text%3E%3C/svg%3E" alt="Water resistant laptop backpack">
+                    <span class="badge">In stock</span>
+                    <h3>Laptop Backpack</h3>
+                    <p>Water resistant, fits 15.6" laptops</p>
+                    <p><span class="price">Rs. 2,900</span></p>
+                    <a class="buy" href="mailto:orders@csitmart.example?subject=Order%20Laptop%20Backpack">Buy now</a>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>Static catalogue: prices last updated by hand on 8 December 2026. Demo page, not a real shop.</footer>
+</body>
+</html>

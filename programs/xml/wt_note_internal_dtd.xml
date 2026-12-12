@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Document Type Definition (internal DTD)
+  The DTD is declared inside the document: elements (with sequence, choice,
+  ?, *, +), attributes (CDATA, ID, enumerated, #REQUIRED/#IMPLIED/default) and entities.
+  Validate: xmllint -noout -valid wt_note_internal_dtd.xml
+-->
+<!DOCTYPE notes [
+    <!ELEMENT notes (note+)>                        <!-- one or more note -->
+    <!ELEMENT note (to, from, cc*, heading?, body)> <!-- sequence; cc zero or more; heading optional -->
+    <!ELEMENT to (#PCDATA)>                         <!-- parsed character data (text) -->
+    <!ELEMENT from (#PCDATA)>
+    <!ELEMENT cc (#PCDATA)>
+    <!ELEMENT heading (#PCDATA)>
+    <!ELEMENT body (#PCDATA | b | i)*>              <!-- mixed content -->
+    <!ELEMENT b (#PCDATA)>
+    <!ELEMENT i (#PCDATA)>
+    <!ATTLIST note
+        id       ID                    #REQUIRED
+        priority (low | normal | high) "normal"
+        date     CDATA                 #IMPLIED>
+    <!ENTITY college "Tribhuvan University">        <!-- reusable text: &college; -->
+    <!ENTITY sig "Regards, the CSIT class">
+]>
+<notes>
+    <note id="n1" priority="high" date="2026-12-05">
+        <to>Ram</to>
+        <from>Sita</from>
+        <cc>Hari</cc>
+        <cc>Gita</cc>
+        <heading>Reminder</heading>
+        <body>Do not forget the <b>Web Technology</b> lab at &college; tomorrow. &sig;</body>
+    </note>
+    <note id="n2">
+        <to>Sita</to>
+        <from>Ram</from>
+        <body>Thanks, <i>see you there</i>.</body>
+    </note>
+</notes>

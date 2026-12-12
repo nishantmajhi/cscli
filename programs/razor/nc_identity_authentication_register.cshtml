@@ -1,0 +1,37 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 8: Authentication - registration form for ASP.NET Core Identity
+   Posts to AccountController.Register; [Compare] on ConfirmPassword and the
+   Identity password rules produce the validation messages shown here.
+   Save as Views/Account/Register.cshtml (pairs with c#/nc_identity_authentication.cs). *@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1>Create an account</h1>
+
+<form asp-action="Register" method="post">
+    @* errors added with ModelState.AddModelError("", ...) e.g. "Passwords must have at least one digit" *@
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <label asp-for="FullName"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" autocomplete="username" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+
+    <label asp-for="Password"></label>
+    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+    <span asp-validation-for="Password" class="text-danger"></span>
+
+    <label asp-for="ConfirmPassword"></label>
+    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+    <a asp-action="Login">Already registered? Log in</a>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

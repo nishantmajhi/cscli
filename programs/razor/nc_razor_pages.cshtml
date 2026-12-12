@@ -1,0 +1,59 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML - Razor Pages
+   @page makes this file an endpoint (/Courses) handled by CoursesModel; asp-for
+   binds to Input.*, asp-page-handler picks OnPostDelete, Model.Message is TempData.
+   Save as Pages/Courses.cshtml (pairs with c#/nc_razor_pages.cs as Pages/Courses.cshtml.cs). *@
+@page
+@model College.Pages.CoursesModel
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses</h1>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+<form method="get">
+    <input asp-for="Search" placeholder="Search title" />
+    <button type="submit">Search</button>
+</form>
+
+<table class="table">
+    <tr><th>Code</th><th>Title</th><th>Credits</th><th></th></tr>
+    @foreach (var c in Model.Filtered)
+    {
+        <tr>
+            <td>@c.Code</td>
+            <td>@c.Title</td>
+            <td>@c.Credits</td>
+            <td>
+                <form method="post" asp-page-handler="Delete" asp-route-code="@c.Code">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<h2>Add a course</h2>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label asp-for="Input.Code"></label>
+    <input asp-for="Input.Code" />
+    <span asp-validation-for="Input.Code" class="text-danger"></span>
+
+    <label asp-for="Input.Title"></label>
+    <input asp-for="Input.Title" />
+    <span asp-validation-for="Input.Title" class="text-danger"></span>
+
+    <label asp-for="Input.Credits"></label>
+    <input asp-for="Input.Credits" />
+    <span asp-validation-for="Input.Credits" class="text-danger"></span>
+
+    <button type="submit">Add</button>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

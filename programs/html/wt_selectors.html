@@ -1,0 +1,43 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Selectors
+  Universal, type, id, class, grouping, descendant, child, adjacent and
+  general sibling, attribute selectors and specificity.
+  Run: open in a browser; styles come from ../css/wt_selectors.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Selectors</title>
+    <link rel="stylesheet" href="../css/wt_selectors.css">
+</head>
+<body>
+    <h1>CSS Selectors</h1>
+    <p id="intro">#intro - an id selector (unique, one element)</p>
+    <p class="highlight">.highlight - a class selector</p>
+    <p class="highlight big">.highlight.big - element with two classes</p>
+    <h2>h2 and h3 share a rule (grouping: h2, h3)</h2>
+    <h3>h3 heading</h3>
+
+    <div class="card">
+        <p>div.card p - descendant (any depth)</p>
+        <section><p>Nested deeper: still matched by descendant selector</p></section>
+        <span>div.card &gt; span - direct child</span>
+    </div>
+
+    <h4>Sibling selectors</h4>
+    <p>h4 + p - the paragraph right after h4 (adjacent sibling)</p>
+    <p>h4 ~ p - every later paragraph sibling (general sibling)</p>
+    <p>h4 ~ p - another one</p>
+
+    <h4>Attribute selectors</h4>
+    <p><a href="https://example.com">a[href^="https"] secure link</a></p>
+    <p><a href="report.pdf">a[href$=".pdf"] PDF link</a></p>
+    <p><input type="text" placeholder='input[type="text"]'> <input type="password" placeholder='input[type="password"]'></p>
+    <p title="has a title">[title] - any element with a title attribute</p>
+
+    <h4>Specificity</h4>
+    <p id="spec" class="spec">Inline 1000 &gt; id 100 &gt; class 10 &gt; element 1. This text is blue (id wins).</p>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!--
+  Course: CSC381 E-Commerce
+  Unit 4: Building E-commerce System - Building a shopping cart on the client side
+  A product list and cart written in JavaScript: add/remove items, change quantities,
+  coupon, 13% VAT and shipping, all saved in localStorage so the cart survives a reload.
+  Card details are checked with the Luhn test before a MOCK "Pay" step (no data is sent).
+  The server-side version is ../php/ec_store_cart.php. Run: open in a browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Client-side Shopping Cart</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 980px; }
+        .wrap { display: flex; gap: 24px; flex-wrap: wrap; }
+        .products, .cart { flex: 1; min-width: 300px; }
+        .item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 6px 0; }
+        table { width: 100%; border-collapse: collapse; } td, th { padding: 5px; border-bottom: 1px solid #ddd; text-align: left; }
+        input[type=number] { width: 55px; }
+        .total { font-weight: bold; font-size: 1.1em; }
+        .msg { color: #c0392b; } .ok { color: #27ae60; }
+        fieldset { margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Shop</h1>
+    <div class="wrap">
+        <section class="products">
+            <h2>Products</h2>
+            <div id="productList"></div>
+        </section>
+        <section class="cart">
+            <h2>Cart (<span id="count">0</span>)</h2>
+            <table>
+                <thead><tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+                <tbody id="cartBody"></tbody>
+            </table>
+            <p>Coupon: <input id="coupon" placeholder="CSIT10"> <button id="applyCoupon">Apply</button> <span id="couponMsg"></span></p>
+            <table id="totals"></table>
+            <button id="clear">Empty cart</button>
+
+            <fieldset>
+                <legend>Mock payment (test card 4111 1111 1111 1111)</legend>
+                <form id="payForm" autocomplete="off">
+                    <p><input id="card" placeholder="Card number" size="22" inputmode="numeric">
+                       <input id="exp" placeholder="MM/YY" size="6"> <input id="cvv" placeholder="CVV" size="4"></p>
+                    <button type="submit">Pay (simulation)</button> <span id="payMsg"></span>
+                </form>
+            </fieldset>
+        </section>
+    </div>
+
+    <script>
+        "use strict";
+        const PRODUCTS = [
+            { id: 1, name: "Lenovo IdeaPad 3", price: 72000, stock: 6 },
+            { id: 2, name: "Wireless Mouse", price: 1200, stock: 40 },
+            { id: 3, name: "Mechanical Keyboard", price: 6500, stock: 12 },
+            { id: 4, name: "USB-C Hub", price: 3800, stock: 2 },
+            { id: 5, name: "Web Technology Textbook", price: 850, stock: 30 },
+        ];
+        const COUPONS = { CSIT10: 0.10, NEPAL5: 0.05 };
+        const VAT = 0.13, SHIPPING = 150, FREE_FROM = 5000;
+        const money = n => "Rs. " + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        // ---- State: { items: {productId: qty}, coupon: "" } kept in localStorage as JSON ----
+        let state = JSON.parse(localStorage.getItem("ec_cart") || '{"items":{},"coupon":""}');
+        const save = () => localStorage.setItem("ec_cart", JSON.stringify(state));
+        const product = id => PRODUCTS.find(p => p.id === Number(id));
+
+        function add(id) {
+            const p = product(id);
+            const qty = (state.items[id] || 0) + 1;
+            if (qty > p.stock) { alert(`Only ${p.stock} ${p.name} in stock`); return; }
+            state.items[id] = qty;
+            save(); render();
+        }
+        function setQty(id, qty) {
+            qty = Math.max(0, Math.min(Number(qty) || 0, product(id).stock));
+            if (qty === 0) delete state.items[id]; else state.items[id] = qty;
+            save(); render();
+        }
+
+        function totals() {
+            const lines = Object.entries(state.items).map(([id, qty]) => ({ p: product(id), qty, total: product(id).price * qty }));
+            const subtotal = lines.reduce((s, l) => s + l.total, 0);
+            const discount = Math.round(subtotal * (COUPONS[state.coupon] || 0) * 100) / 100;
+            const vat = Math.round((subtotal - discount) * VAT * 100) / 100;
+            const shipping = subtotal === 0 || subtotal - discount >= FREE_FROM ? 0 : SHIPPING;
+            return { lines, subtotal, discount, vat, shipping, total: subtotal - discount + vat + shipping };
+        }
+
+        function render() {
+            document.getElementById("productList").innerHTML = PRODUCTS.map(p =>
+                `<div class="item"><span>${p.name}<br><small>${money(p.price)}</small></span>
+                 <button data-add="${p.id}">Add to cart</button></div>`).join("");
+            const t = totals();
+            document.getElementById("count").textContent = t.lines.reduce((s, l) => s + l.qty, 0);
+            document.getElementById("cartBody").innerHTML = t.lines.length ? t.lines.map(l =>
+                `<tr><td>${l.p.name}</td>
+                     <td><input type="number" min="0" max="${l.p.stock}" value="${l.qty}" data-qty="${l.p.id}"></td>
+                     <td>${money(l.total)}</td><td><button data-remove="${l.p.id}">x</button></td></tr>`).join("")
+                : '<tr><td colspan="4">Your cart is empty</td></tr>';
+            const rows = [["Subtotal", t.subtotal]];
+            if (t.discount) rows.push([`Discount (${state.coupon})`, -t.discount]);
+            rows.push(["VAT 13%", t.vat], ["Shipping", t.shipping]);
+            document.getElementById("totals").innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td>${money(v)}</td></tr>`).join("")
+                + `<tr class="total"><td>Total</td><td>${money(t.total)}</td></tr>`;
+            document.getElementById("coupon").value = state.coupon;
+        }
+
+        // Event delegation: one listener handles all the generated buttons
+        document.addEventListener("click", e => {
+            if (e.target.dataset.add) add(e.target.dataset.add);
+            if (e.target.dataset.remove) setQty(e.target.dataset.remove, 0);
+        });
+        document.addEventListener("change", e => { if (e.target.dataset.qty) setQty(e.target.dataset.qty, e.target.value); });
+        document.getElementById("clear").onclick = () => { state = { items: {}, coupon: "" }; save(); render(); };
+        document.getElementById("applyCoupon").onclick = () => {
+            const code = document.getElementById("coupon").value.trim().toUpperCase();
+            const msg = document.getElementById("couponMsg");
+            if (COUPONS[code]) { state.coupon = code; msg.className = "ok"; msg.textContent = "applied"; }
+            else { state.coupon = ""; msg.className = "msg"; msg.textContent = "invalid code"; }
+            save(); render();
+        };
+
+        // Luhn check (see ../javascript/ec_card_validation.js for the full version)
+        function luhn(num) {
+            let sum = 0;
+            [...num].reverse().forEach((ch, i) => { let d = +ch; if (i % 2) { d *= 2; if (d > 9) d -= 9; } sum += d; });
+            return num.length >= 13 && sum % 10 === 0;
+        }
+        document.getElementById("payForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const msg = document.getElementById("payMsg");
+            const num = document.getElementById("card").value.replace(/\D/g, "");
+            const t = totals();
+            if (!t.lines.length) { msg.className = "msg"; msg.textContent = "cart is empty"; return; }
+            if (!luhn(num)) { msg.className = "msg"; msg.textContent = "invalid card number"; return; }
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(document.getElementById("exp").value)) { msg.className = "msg"; msg.textContent = "expiry must be MM/YY"; return; }
+            if (!/^\d{3,4}$/.test(document.getElementById("cvv").value)) { msg.className = "msg"; msg.textContent = "invalid CVV"; return; }
+            // A real shop hands these fields to the gateway's hosted form/SDK, which returns a token.
+            msg.className = "ok";
+            msg.textContent = `Simulated payment of ${money(t.total)} approved (card ending ${num.slice(-4)}). No data was sent.`;
+            e.target.reset();
+            state = { items: {}, coupon: "" }; save(); render();
+        });
+
+        render();
+    </script>
+</body>
+</html>

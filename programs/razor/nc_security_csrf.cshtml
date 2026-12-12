@@ -1,0 +1,38 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 8: Common Vulnerabilities - Cross-site Request Forgery (CSRF)
+   The genuine transfer form. <form method="post"> with tag helpers emits a hidden
+   __RequestVerificationToken field; [ValidateAntiForgeryToken] checks it.
+   Save as Views/Bank/Index.cshtml (pairs with c#/nc_security_csrf.cs). *@
+@model List<string>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html>
+<head><title>Bank</title></head>
+<body>
+    <h1>Welcome, @User.Identity?.Name</h1>
+
+    <h2>Safe transfer (token checked)</h2>
+    <form asp-controller="Bank" asp-action="Transfer" method="post">
+        To: <input name="To" value="sita" />
+        Amount: <input name="Amount" value="500" />
+        <button type="submit">Send</button>
+        @* the form tag helper inserts the token here; outside tag helpers use @Html.AntiForgeryToken() *@
+    </form>
+
+    <h2>Unsafe transfer (no token check)</h2>
+    <form asp-controller="Bank" asp-action="TransferUnsafe" method="post" asp-antiforgery="false">
+        To: <input name="To" value="sita" />
+        Amount: <input name="Amount" value="100" />
+        <button type="submit">Send</button>
+    </form>
+
+    <h2>Ledger</h2>
+    <ul>
+        @foreach (var line in Model)
+        {
+            <li>@line</li>
+        }
+    </ul>
+    <p>Now visit <a href="/Bank/Evil">a "prize" page</a> and come back: only the unsafe action was abused.</p>
+</body>
+</html>

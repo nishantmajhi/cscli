@@ -1,0 +1,35 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - ID, class and other selectors
+ * Every common selector type, each commented with what it matches.
+ * Run: open ../html/wt_selectors.html in a browser. */
+
+* { box-sizing: border-box; }               /* universal selector: every element */
+
+body { font-family: Arial, sans-serif; }    /* type (element) selector */
+
+#intro { color: white; background: teal; padding: 4px; }   /* id selector */
+
+.highlight { background: yellow; }          /* class selector */
+
+.highlight.big { font-size: 1.4em; }        /* element having BOTH classes */
+
+h2, h3 { color: darkred; font-style: italic; }   /* grouping selector */
+
+div.card { border: 1px solid #888; padding: 8px; }
+div.card p { color: green; }                /* descendant: p anywhere inside div.card */
+div.card > span { font-weight: bold; color: purple; }   /* child: direct children only */
+
+h4 + p { text-decoration: underline; }      /* adjacent sibling: first p right after h4 */
+h4 ~ p { margin-left: 20px; }               /* general sibling: all later sibling p's */
+
+a[href^="https"] { color: green; }          /* attribute starts with */
+a[href$=".pdf"]  { color: red; }            /* attribute ends with */
+a[href*="example"] { font-weight: bold; }   /* attribute contains */
+input[type="text"] { border: 2px solid blue; }
+input[type="password"] { border: 2px solid red; }
+[title] { cursor: help; border-bottom: 1px dotted; }   /* has attribute */
+
+/* Specificity: id (1,0,0) beats class (0,1,0) beats element (0,0,1) */
+#spec  { color: blue; }
+.spec  { color: orange; }
+p      { color: black; }

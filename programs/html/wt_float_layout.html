@@ -1,0 +1,42 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Float
+  Floating an image so text wraps around it, clear, the clearfix technique,
+  and a classic two-column page layout built with floats.
+  Run: open in a browser; styles come from ../css/wt_float_layout.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Float</title>
+    <link rel="stylesheet" href="../css/wt_float_layout.css">
+</head>
+<body>
+    <h1>Float</h1>
+    <p>
+        <img class="float-left" alt="square" width="100" height="100"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='tomato'/%3E%3C/svg%3E">
+        This text wraps around the floated image. Float takes an element out of the normal flow and
+        pushes it to the left or right; inline content flows around it. Lorem ipsum dolor sit amet,
+        consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
+    </p>
+    <p class="clear">This paragraph has clear: both, so it starts below the float.</p>
+
+    <h2>Without clearfix (container collapses)</h2>
+    <div class="parent"><div class="child">float</div><div class="child">float</div></div>
+    <p class="clear"></p>
+
+    <h2>With clearfix</h2>
+    <div class="parent clearfix"><div class="child">float</div><div class="child">float</div></div>
+
+    <h2>Two-column layout with float</h2>
+    <div class="page clearfix">
+        <div class="header">Header</div>
+        <div class="sidebar">Sidebar (float: left, 25%)</div>
+        <div class="main">Main content (float: left, 75%)</div>
+        <div class="footer">Footer (clear: both)</div>
+    </div>
+</body>
+</html>

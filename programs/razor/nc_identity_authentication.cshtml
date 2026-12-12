@@ -1,0 +1,38 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 8: Authentication - login form for ASP.NET Core Identity
+   Posts to AccountController.Login; carries ReturnUrl in a hidden field; the
+   form tag helper adds the anti-forgery token automatically.
+   Save as Views/Account/Login.cshtml (pairs with c#/nc_identity_authentication.cs). *@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1>Log in</h1>
+
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" autocomplete="username" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+
+    <label asp-for="Password"></label>
+    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+    <span asp-validation-for="Password" class="text-danger"></span>
+
+    <label><input asp-for="RememberMe" /> @Html.DisplayNameFor(m => m.RememberMe)</label>
+
+    <button type="submit" class="btn btn-primary">Log in</button>
+    <a asp-action="Register">Create an account</a>
+</form>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-action="Logout" method="post">
+        <button type="submit">Log out @User.Identity.Name</button>
+    </form>
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

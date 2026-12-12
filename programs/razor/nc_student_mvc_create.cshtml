@@ -1,0 +1,51 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Understanding Tag Helpers; Models: Binding and Validations
+   Create form for StudentsController.Create: form/label/input/select/validation
+   tag helpers generate names that model binding understands, the anti-forgery
+   token, data-val-* attributes from the model's DataAnnotations, and client-side
+   validation via jQuery Validation (partial _ValidationScriptsPartial).
+   Save as Views/Students/Create.cshtml (pairs with c#/nc_student_mvc.cs). *@
+@model Student
+@{
+    ViewData["Title"] = "Add student";
+    var programs = new[] { "CSIT", "BIT", "BCA" };
+}
+
+<h1>Add student</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-2">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />   @* renders type="email" *@
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Program"></label>
+        <select asp-for="Program" asp-items="@(new SelectList(programs))" class="form-control"></select>
+        <span asp-validation-for="Program" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Semester"></label>
+        <input asp-for="Semester" class="form-control" />  @* renders type="number" *@
+        <span asp-validation-for="Semester" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="DateOfBirth"></label>
+        <input asp-for="DateOfBirth" class="form-control" />  @* renders type="date" *@
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

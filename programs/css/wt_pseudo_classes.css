@@ -1,0 +1,38 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - Pseudo-classes (:state) and pseudo-elements (::part)
+ * A pseudo-class selects an element in a special state; a pseudo-element styles part of it.
+ * Run: open ../html/wt_pseudo_classes.html in a browser. */
+
+body { font-family: sans-serif; margin: 20px; }
+
+/* Link states must be in LVHA order: :link, :visited, :hover, :active */
+a:link    { color: blue; }
+a:visited { color: purple; }
+a:hover   { color: orange; text-decoration: none; }
+a:active  { color: red; }
+
+/* Structural pseudo-classes */
+.list li:first-child   { color: red; }
+.list li:last-child    { font-weight: bold; }
+.list li:nth-child(even) { background: #eee; }   /* also: odd, 3n, 2n+1 ... */
+
+/* Form state pseudo-classes */
+input { margin: 4px 0; padding: 5px; width: 300px; }
+input:focus    { outline: 3px solid limegreen; }
+input:disabled { background: #ccc; }
+input[type="email"]:valid   { border: 2px solid green; }
+input[type="email"]:invalid { border: 2px solid red; }
+input:checked + span { font-weight: bold; color: green; }
+input[type="checkbox"] { width: auto; }
+
+.note:not(.special) { font-style: italic; color: teal; }
+
+/* Pseudo-elements */
+.drop::first-letter { float: left; font-size: 3em; line-height: 1; color: darkred; margin-right: 6px; }
+.drop::first-line   { font-variant: small-caps; }
+::selection         { background: gold; color: black; }
+input::placeholder  { color: #999; font-style: italic; }
+
+.quote::before { content: "\201C"; font-size: 2em; color: gray; }
+.quote::after  { content: "\201D"; font-size: 2em; color: gray; }
+.required-field::after { content: " *"; color: red; }

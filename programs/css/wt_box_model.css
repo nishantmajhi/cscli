@@ -1,0 +1,37 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - CSS box model and normal flow layout
+ * Every element is a box: content, padding (inside the border), border, margin (outside).
+ * Run: open ../html/wt_box_model.html in a browser. */
+
+body { font-family: sans-serif; }
+
+.box {
+    width: 200px;
+    padding: 20px;                 /* top right bottom left all 20px */
+    border: 5px solid #333;
+    margin: 15px 0;                /* 15px top/bottom, 0 left/right */
+    background: lightyellow;
+    background-clip: content-box;  /* only the content area is yellow */
+    outline: 1px dashed red;       /* outline is drawn outside border, takes no space */
+}
+
+.content-box { box-sizing: content-box; }   /* default: width = content only */
+.border-box  { box-sizing: border-box; }    /* width includes padding and border */
+
+.collapse {
+    background: #cde;
+    margin: 30px 0;          /* vertical margins of adjacent blocks collapse */
+}
+
+/* Padding / margin shorthand reminder:
+   margin: 10px;                 all four sides
+   margin: 10px 20px;            top+bottom  left+right
+   margin: 10px 20px 30px;       top  left+right  bottom
+   margin: 10px 20px 30px 40px;  top right bottom left (clockwise)
+   margin: 0 auto;               centre a block that has a width */
+
+.block        { display: block;  background: #fdd; margin: 2px; }
+.inline       { display: inline; background: #dfd; width: 300px; padding: 4px; } /* width ignored */
+.inline-block { display: inline-block; background: #ddf; width: 120px; height: 40px; text-align: center; }
+.none         { display: none; }
+.invisible    { visibility: hidden; }

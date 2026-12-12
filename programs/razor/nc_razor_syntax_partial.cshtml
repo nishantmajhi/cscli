@@ -1,0 +1,11 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 4: Rendering HTML with Views - partial views
+   A reusable fragment rendered with <partial name="_CourseCard" model="..." />.
+   Save as Views/Shared/_CourseCard.cshtml (pairs with c#/nc_razor_syntax.cs). *@
+@model Course
+<div class="card mb-2">
+    <div class="card-body">
+        <strong>@Model.Code</strong> - @Model.Title
+        <small>(@Model.Credits credits@(Model.IsElective ? ", elective" : ""))</small>
+    </div>
+</div>

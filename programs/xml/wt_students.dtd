@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Document Type Definition (external DTD)
+  External DTD referenced by wt_students.xml with <!DOCTYPE students SYSTEM "wt_students.dtd">.
+  Validate: xmllint -noout -valid wt_students.xml
+-->
+<!ELEMENT students (student*)>
+<!ELEMENT student (name, email, phone?, subjects)>
+<!ELEMENT name (first, last)>
+<!ELEMENT first (#PCDATA)>
+<!ELEMENT last (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+<!ELEMENT subjects (subject+)>
+<!ELEMENT subject (#PCDATA)>
+<!ELEMENT photo EMPTY>
+
+<!ATTLIST student
+    roll     ID               #REQUIRED
+    semester (I|II|III|IV|V|VI|VII|VIII) #REQUIRED
+    status   CDATA            "regular">
+<!ATTLIST subject
+    code     NMTOKEN          #REQUIRED
+    credit   CDATA            "3">
+
+<!ENTITY uni "Tribhuvan University">

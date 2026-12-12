@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Instance document for an XSD with a target namespace
+  Validated against wt_employees.xsd (default namespace http://example.com/hr).
+  Validate: xmllint -noout -schema wt_employees.xsd wt_employees.xml
+  Try breaking a rule (e.g. salary 1000 or id X1) and validate again to see the error.
+-->
+<employees xmlns="http://example.com/hr"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://example.com/hr wt_employees.xsd">
+    <employee id="E0001" dept="IT" created="2024-01-15">
+        <name>Sujan   Karki</name>
+        <gender>M</gender>
+        <dob>1998-04-21</dob>
+        <phone>9851012345</phone>
+        <address><district>Kathmandu</district><city>Kirtipur</city><ward>3</ward></address>
+        <salary>85000</salary>
+        <skills>php javascript mysql</skills>
+        <leave>18</leave>
+        <badge color="blue"/>
+    </employee>
+    <employee id="E0002" created="2025-07-01" active="false">
+        <name>Pooja Rai</name>
+        <gender>F</gender>
+        <dob>2000-11-02</dob>
+        <email>pooja@example.com</email>
+        <address><city>Dharan</city><district>Sunsari</district></address>
+        <salary>62000.50</salary>
+        <leave>unlimited</leave>
+    </employee>
+</employees>

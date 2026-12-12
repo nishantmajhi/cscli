@@ -1,0 +1,116 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Lists as navigation bars, display, positioning
+  Styling an unordered list into a horizontal navigation bar with a CSS-only dropdown
+  (position: absolute + :hover/:focus-within), an active link, a vertical sidebar menu,
+  and breadcrumbs; on narrow screens a media query stacks the menu vertically.
+  Run: open in a browser and hover "Courses".
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Navigation Menus with CSS</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; }
+
+        /* ---- Horizontal bar: the ul becomes a flex row, the li lose their bullets ---- */
+        .navbar { background: #2c3e50; }
+        .navbar ul { list-style: none; margin: 0; padding: 0; }
+        .navbar > ul { display: flex; }
+        .navbar li { position: relative; }                 /* the dropdown is placed relative to this */
+        .navbar a {
+            display: block;                                 /* whole area is clickable */
+            padding: 14px 18px;
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+        .navbar a:hover, .navbar a:focus { background: #34495e; }
+        .navbar a.active { background: #e67e22; }
+
+        /* ---- Dropdown: hidden until the parent li is hovered or focused ---- */
+        .navbar .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 190px;
+            background: #34495e;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        .navbar li:hover > .dropdown,
+        .navbar li:focus-within > .dropdown { display: block; }
+        .navbar .dropdown a:hover { background: #1abc9c; }
+        .has-sub > a::after { content: " \25BE"; }        /* small down arrow */
+
+        /* ---- Breadcrumbs: inline list with separators from ::before ---- */
+        .breadcrumb { list-style: none; padding: 10px 18px; margin: 0; background: #ecf0f1; }
+        .breadcrumb li { display: inline; }
+        .breadcrumb li + li::before { content: " / "; color: #999; }
+        .breadcrumb a { color: #2980b9; }
+
+        /* ---- Vertical sidebar menu ---- */
+        .layout { display: flex; gap: 20px; padding: 18px; }
+        .sidebar { width: 200px; flex-shrink: 0; }
+        .sidebar ul { list-style: none; padding: 0; margin: 0; border: 1px solid #ccc; }
+        .sidebar li a { display: block; padding: 10px; color: #333; text-decoration: none; border-bottom: 1px solid #eee; }
+        .sidebar li a:hover { background: #f0f0f0; padding-left: 16px; transition: padding 0.2s; }
+        .sidebar li a.active { border-left: 4px solid #e67e22; font-weight: bold; }
+
+        /* ---- Small screens: stack the bar vertically, dropdown becomes static ---- */
+        @media (max-width: 600px) {
+            .navbar > ul { flex-direction: column; }
+            .navbar .dropdown { position: static; box-shadow: none; padding-left: 18px; }
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main">
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li class="has-sub">
+                <a href="#">Courses</a>
+                <ul class="dropdown">
+                    <li><a href="#">Web Technology</a></li>
+                    <li><a href="#">Database Management</a></li>
+                    <li><a href="#">Computer Networks</a></li>
+                    <li><a href="#">E-Commerce</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Notices</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <ol class="breadcrumb">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li>Web Technology</li>
+    </ol>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active">Unit 1: Introduction</a></li>
+                <li><a href="#">Unit 2: HTML</a></li>
+                <li><a href="#">Unit 3: CSS</a></li>
+                <li><a href="#">Unit 4: JavaScript</a></li>
+                <li><a href="#">Unit 5: AJAX and XML</a></li>
+                <li><a href="#">Unit 6: PHP</a></li>
+            </ul>
+        </aside>
+        <main>
+            <h1>Web Technology</h1>
+            <p>The top bar and the sidebar are both plain <code>&lt;ul&gt;</code> lists: CSS removes the
+               bullets (<code>list-style: none</code>), makes the links block boxes, and uses
+               <code>position: absolute</code> to drop the sub-menu below its parent item.</p>
+            <p>Keyboard users can Tab into "Courses": <code>:focus-within</code> opens the dropdown too.</p>
+        </main>
+    </div>
+</body>
+</html>

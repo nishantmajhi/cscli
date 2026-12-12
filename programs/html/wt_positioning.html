@@ -1,0 +1,43 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Positioning
+  static, relative, absolute, fixed and sticky positioning, offsets
+  (top/right/bottom/left) and z-index stacking.
+  Run: open in a browser and scroll; styles come from ../css/wt_positioning.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Positioning</title>
+    <link rel="stylesheet" href="../css/wt_positioning.css">
+</head>
+<body>
+    <div class="fixed">position: fixed (stays while scrolling)</div>
+    <h1>CSS Positioning</h1>
+
+    <div class="sticky">position: sticky (sticks at top:0 once you scroll past it)</div>
+
+    <h2>static (default) vs relative</h2>
+    <div class="demo static">static: normal flow, top/left ignored</div>
+    <div class="demo relative">relative: moved 20px down, 40px right from its normal place (space is kept)</div>
+    <div class="demo static">next static box: still in its original place</div>
+
+    <h2>absolute inside a relative container</h2>
+    <div class="container">
+        container (position: relative)
+        <div class="abs tl">top-left</div>
+        <div class="abs br">bottom-right</div>
+        <div class="abs center">centered</div>
+    </div>
+
+    <h2>z-index</h2>
+    <div class="stack">
+        <div class="layer one">z-index 1</div>
+        <div class="layer two">z-index 3</div>
+        <div class="layer three">z-index 2</div>
+    </div>
+
+    <p style="height: 1200px;">(Scroll down to see fixed and sticky in action.)</p>
+</body>
+</html>

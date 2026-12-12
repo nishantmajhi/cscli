@@ -1,0 +1,52 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Flexbox layout (CSS3)
+  display:flex with flex-direction, justify-content, align-items, flex-wrap,
+  gap, order and flex-grow; includes a navigation bar and card row.
+  Change the selects to see each container property live.
+  Run: open in a browser; styles come from ../css/wt_flexbox.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Flexbox</title>
+    <link rel="stylesheet" href="../css/wt_flexbox.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Logo</div>
+        <ul class="menu"><li>Home</li><li>About</li><li>Contact</li></ul>
+    </nav>
+
+    <h1>Flexbox playground</h1>
+    <p>
+        flex-direction <select data-prop="flexDirection"><option>row</option><option>row-reverse</option><option>column</option><option>column-reverse</option></select>
+        justify-content <select data-prop="justifyContent"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select>
+        align-items <select data-prop="alignItems"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option><option>baseline</option></select>
+        flex-wrap <select data-prop="flexWrap"><option>nowrap</option><option>wrap</option></select>
+    </p>
+    <div class="flex-container" id="fc">
+        <div class="item">1</div><div class="item tall">2</div><div class="item">3</div>
+        <div class="item">4</div><div class="item">5</div>
+    </div>
+
+    <h2>flex-grow and order</h2>
+    <div class="row">
+        <div class="grow1">flex: 1</div>
+        <div class="grow2">flex: 2 (twice as wide)</div>
+        <div class="first">order: -1 (shown first)</div>
+    </div>
+
+    <h2>Responsive cards (wrap)</h2>
+    <div class="cards">
+        <div class="card">Card A</div><div class="card">Card B</div><div class="card">Card C</div><div class="card">Card D</div>
+    </div>
+
+    <script>
+        // Copy each select's value into the matching style property of the container
+        document.querySelectorAll("select").forEach(s =>
+            s.addEventListener("change", () => document.getElementById("fc").style[s.dataset.prop] = s.value));
+    </script>
+</body>
+</html>

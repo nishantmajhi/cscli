@@ -1,0 +1,52 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - Responsive web design and media queries
+ * Mobile-first: base rules target small screens, min-width queries add layout for larger ones.
+ * Syntax: @media media-type and (condition) { rules }
+ * Run: open ../html/wt_responsive_media_queries.html and resize the browser. */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; font-size: 16px; }
+
+header { background: #1565c0; color: #fff; padding: 10px; position: relative; }
+header h1 { margin: 0; font-size: 1.3rem; }
+.hamburger { position: absolute; right: 10px; top: 8px; font-size: 1.5rem; background: none; color: #fff; border: 0; }
+nav { display: none; flex-direction: column; }      /* hidden on phones until toggled */
+nav.open { display: flex; }
+nav a { color: #fff; padding: 8px 0; text-decoration: none; }
+
+img { max-width: 100%; height: auto; }              /* fluid images */
+
+.columns { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 10px; }  /* 1 column */
+article { background: #e3f2fd; padding: 10px; border-radius: 6px; }
+
+.badge { padding: 0 10px; font-weight: bold; }
+.tablet, .desktop { display: none; }
+
+/* ---- Tablet: 600px and wider ---- */
+@media screen and (min-width: 600px) {
+    .columns { grid-template-columns: 1fr 1fr; }
+    .phone { display: none; }
+    .tablet { display: inline; }
+    body { font-size: 17px; }
+}
+
+/* ---- Desktop: 992px and wider ---- */
+@media screen and (min-width: 992px) {
+    .columns { grid-template-columns: repeat(3, 1fr); max-width: 1200px; margin: auto; }
+    .tablet { display: none; }
+    .desktop { display: inline; }
+    .hamburger { display: none; }
+    nav { display: flex; flex-direction: row; gap: 20px; position: absolute; right: 20px; top: 12px; }
+}
+
+/* ---- Orientation and print media ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+    header { padding: 4px; }
+}
+
+@media print {
+    nav, .hamburger, .badge { display: none; }
+    body { color: #000; background: #fff; }
+    header { background: none; color: #000; border-bottom: 1px solid #000; }
+    article { background: none; border: 1px solid #000; }
+}

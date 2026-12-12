@@ -1,0 +1,150 @@
+cabal-version:      3.0
+name:               cscli
+version:            2.0.0
+synopsis:           Browse and fetch example programs from the terminal, and serve them over HTTP
+description:
+  @cscli@ is one program with two halves. @cscli serve@ is an HTTP API that
+  hands back source code from a tree of example programs, one directory per
+  language. @cscli languages@, @cscli programs@ and @cscli view@ are the
+  command-line client for that API.
+  .
+  This package replaces two earlier PHP projects, @cscli-api@ (the server)
+  and @cscli@ (the client). See README.md for what changed.
+license:            LicenseRef-PersonalUse
+license-file:       LICENSE
+author:             Manish Majhi
+maintainer:         Manish Majhi
+copyright:          (c) 2026 Manish Majhi
+category:           Console, Web
+build-type:         Simple
+homepage:           https://github.com/nishantmajhi/cscli
+bug-reports:        https://github.com/nishantmajhi/cscli/issues
+tested-with:        GHC == 9.4.7
+extra-doc-files:
+  README.md
+  CHANGELOG.md
+extra-source-files:
+  man/cscli.1
+  programs/**/*.asm
+  programs/**/*.c
+  programs/**/*.cpp
+  programs/**/*.cs
+  programs/**/*.cshtml
+  programs/**/*.css
+  programs/**/*.dtd
+  programs/**/*.f90
+  programs/**/*.html
+  programs/**/*.java
+  programs/**/*.js
+  programs/**/*.jsp
+  programs/**/*.l
+  programs/**/*.lisp
+  programs/**/*.m
+  programs/**/*.php
+  programs/**/*.pl
+  programs/**/*.py
+  programs/**/*.r
+  programs/**/*.sh
+  programs/**/*.sql
+  programs/**/*.vhd
+  programs/**/*.xml
+  programs/**/*.xq
+  programs/**/*.xsd
+  programs/**/*.xsl
+  programs/**/*.y
+
+source-repository head
+  type:     git
+  location: https://github.com/nishantmajhi/cscli
+
+common shared
+  default-language: Haskell2010
+  ghc-options:      -Wall -Wcompat -Widentities -Wincomplete-uni-patterns
+                    -Wincomplete-record-updates -Wredundant-constraints
+  build-depends:    base >= 4.17 && < 5
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:
+    Cscli.Version
+    Cscli.Name
+    Cscli.Catalog
+    Cscli.Catalog.Builtin
+    Cscli.Api.Router
+    Cscli.Api.Response
+    Cscli.Api.Dispatch
+    Cscli.Api.Server
+    Cscli.Client
+    Cscli.Cli.Terminal
+    Cscli.Cli.Options
+    Cscli.Cli.Commands
+    Cscli.Cli
+  other-modules:
+    Paths_cscli
+  autogen-modules:
+    Paths_cscli
+  build-depends:
+    , aeson                 >= 2.0  && < 2.3
+    , aeson-pretty          >= 0.8  && < 0.9
+    , base16-bytestring     >= 1.0  && < 1.1
+    , bytestring            >= 0.11 && < 0.13
+    , case-insensitive      >= 1.2  && < 1.3
+    , containers            >= 0.6  && < 0.8
+    , cryptohash-sha256     >= 0.11 && < 0.12
+    , directory             >= 1.3  && < 1.4
+    , file-embed            >= 0.0.15 && < 0.1
+    , filepath              >= 1.4  && < 1.6
+    , http-client           >= 0.7.13 && < 0.8
+    , http-client-tls       >= 0.3.6 && < 0.4
+    , http-types            >= 0.12 && < 0.13
+    , network               >= 3.1  && < 3.3
+    , optparse-applicative  >= 0.17 && < 0.19
+    , process               >= 1.6  && < 1.7
+    , streaming-commons     >= 0.2  && < 0.3
+    , text                  >= 2.0  && < 2.2
+    , wai                   >= 3.2  && < 3.3
+    , warp                  >= 3.3  && < 3.5
+
+executable cscli
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  ghc-options:      -threaded -rtsopts "-with-rtsopts=-N2"
+  build-depends:    cscli
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  ghc-options:      -Wno-incomplete-uni-patterns -Wno-name-shadowing
+  other-modules:
+    Fixture
+    CatalogSpec
+    RouterSpec
+    DispatchSpec
+    ServerSpec
+    ClientSpec
+    CliSpec
+    ExecutableSpec
+  ghc-options:      -threaded -rtsopts "-with-rtsopts=-N2"
+  build-tool-depends: cscli:cscli
+  build-depends:
+    , cscli
+    , aeson
+    , bytestring
+    , case-insensitive
+    , containers
+    , directory
+    , filepath
+    , hspec          >= 2.10 && < 2.12
+    , network
+    , http-client
+    , http-types
+    , process
+    , temporary      >= 1.3  && < 1.4
+    , text
+    , wai
+    , wai-extra      >= 3.1  && < 3.2
+    , warp

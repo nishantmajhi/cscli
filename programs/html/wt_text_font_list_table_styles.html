@@ -1,0 +1,62 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 3: Cascading Style Sheets - Colors, Backgrounds, Text, Font, List and Table styling
+  Colour formats (name, hex, rgb, rgba, hsl), background image/repeat/position/size,
+  text alignment/decoration/transform/spacing, font family/size/weight/style,
+  list-style properties and a styled zebra table.
+  Run: open in a browser; styles come from ../css/wt_text_font_list_table_styles.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text, Font, List and Table Styles</title>
+    <link rel="stylesheet" href="../css/wt_text_font_list_table_styles.css">
+</head>
+<body>
+    <h1>Colours</h1>
+    <p class="c1">color: tomato (named)</p>
+    <p class="c2">color: #1e90ff (hex)</p>
+    <p class="c3">color: rgb(46, 139, 87)</p>
+    <p class="c4">background: rgba(255, 0, 0, 0.3) (30% opaque)</p>
+    <p class="c5">color: hsl(280, 60%, 45%)</p>
+
+    <h1>Backgrounds</h1>
+    <div class="bg-repeat">background-repeat: repeat (tiled pattern)</div>
+    <div class="bg-cover">background-size: cover; background-position: center</div>
+    <div class="bg-gradient">linear-gradient background</div>
+
+    <h1>Text</h1>
+    <p class="t-center">text-align: center</p>
+    <p class="t-justify">text-align: justify spreads words so both edges line up. Lorem ipsum dolor sit amet,
+        consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <p class="t-deco">text-decoration: underline overline</p>
+    <p class="t-upper">text-transform: uppercase</p>
+    <p class="t-cap">text-transform: capitalize every word</p>
+    <p class="t-spacing">letter-spacing and word-spacing</p>
+    <p class="t-indent">text-indent: 40px indents the first line of a paragraph. Lorem ipsum dolor sit amet, consectetur.</p>
+    <p class="t-ellipsis">text-overflow: ellipsis cuts off text that is too long to fit inside the box</p>
+
+    <h1>Fonts</h1>
+    <p class="f-serif">font-family: Georgia, serif</p>
+    <p class="f-mono">font-family: "Courier New", monospace</p>
+    <p class="f-short">font shorthand: italic bold 20px/1.5 Arial</p>
+    <p class="f-variant">font-variant: small-caps</p>
+
+    <h1>Lists</h1>
+    <ul class="l-square"><li>list-style-type: square</li><li>inside position</li></ul>
+    <ol class="l-roman"><li>upper-roman</li><li>second</li></ol>
+    <ul class="l-image"><li>custom bullet (list-style-image)</li><li>second</li></ul>
+
+    <h1>Tables</h1>
+    <table class="styled">
+        <thead><tr><th>Product</th><th>Qty</th><th>Price</th></tr></thead>
+        <tbody>
+            <tr><td>Laptop</td><td>2</td><td>1,20,000</td></tr>
+            <tr><td>Mouse</td><td>5</td><td>2,500</td></tr>
+            <tr><td>Keyboard</td><td>3</td><td>4,500</td></tr>
+            <tr><td>Monitor</td><td>1</td><td>25,000</td></tr>
+        </tbody>
+    </table>
+</body>
+</html>

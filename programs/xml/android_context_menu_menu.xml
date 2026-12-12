@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course: CSC484 Mobile Application Development
+  Lab: Menu - items of the context menu in java/android_context_menu.java
+  Android Studio: save as app/src/main/res/menu/android_context_menu_menu.xml
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/ctx_call"
+        android:title="Call" />
+    <item
+        android:id="@+id/ctx_sms"
+        android:title="Send SMS" />
+    <item
+        android:id="@+id/ctx_delete"
+        android:title="Delete" />
+</menu>

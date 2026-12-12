@@ -1,0 +1,67 @@
+@* Course: CSC378 NET Centric Computing
+   Unit 7: Client-side Development - jQuery AJAX, forms and validation
+   Loads and modifies notes without page reloads ($.getJSON, $.ajax), validates
+   the form on the client with jQuery Validation (generated from [Required]/[StringLength]),
+   and builds DOM elements with .text() so user input is never injected as HTML.
+   Save as Views/Notes/Index.cshtml (pairs with c#/nc_client_side_ajax.cs). *@
+@model College.Controllers.Note
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Notes (AJAX)";
+    var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+
+<h1>Notes</h1>
+
+<form id="noteForm">
+    <input asp-for="Text" placeholder="Write a note" />
+    <span asp-validation-for="Text" class="text-danger"></span>
+    <button type="submit">Add</button>
+</form>
+<ul id="notes"></ul>
+<p id="status"></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const token = "@token";
+
+        function render(note) {
+            const li = $("<li>").text(note.text + " ");           // .text() encodes, safe from XSS
+            $("<button>").text("x").on("click", () => removeNote(note.id, li)).appendTo(li);
+            $("#notes").append(li);
+        }
+
+        function load() {
+            $.getJSON("@Url.Action("List", "Notes")", data => {
+                $("#notes").empty();
+                data.forEach(render);
+                $("#status").text(data.length + " note(s) loaded");
+            });
+        }
+
+        function removeNote(id, li) {
+            $.ajax({
+                url: "@Url.Action("Delete", "Notes")/" + id,
+                method: "POST",
+                headers: { "RequestVerificationToken": token }
+            }).done(() => li.remove());
+        }
+
+        $("#noteForm").on("submit", function (e) {
+            e.preventDefault();                                     // stop the normal form post
+            if (!$(this).valid()) return;                           // jQuery Validation
+            $.ajax({
+                url: "@Url.Action("Add", "Notes")",
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({ text: $("#Text").val() }),
+                headers: { "RequestVerificationToken": token }
+            })
+            .done(note => { render(note); $("#Text").val(""); })
+            .fail(xhr => $("#status").text("Error " + xhr.status));
+        });
+
+        $(load);                                                    // run when DOM is ready
+    </script>
+}

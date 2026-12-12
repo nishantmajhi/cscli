@@ -1,0 +1,48 @@
+/* Course: CSC329 Web Technology
+ * Unit 3: Cascading Style Sheets - Positioning: relative, absolute, fixed, sticky
+ * An absolute element is placed relative to its nearest POSITIONED ancestor.
+ * Run: open ../html/wt_positioning.html in a browser. */
+
+body { font-family: sans-serif; margin: 20px; }
+
+.demo { width: 420px; padding: 8px; margin: 4px 0; background: #e0e0ff; }
+
+.static   { position: static; top: 50px; }           /* top has no effect */
+.relative { position: relative; top: 20px; left: 40px; background: #ffd0d0; }
+
+.container {
+    position: relative;      /* establishes the containing block for .abs */
+    width: 400px;
+    height: 200px;
+    border: 2px solid #333;
+    background: #f7f7f7;
+}
+.abs { position: absolute; padding: 5px; background: gold; }
+.tl  { top: 0; left: 0; }
+.br  { bottom: 0; right: 0; }
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.fixed {
+    position: fixed;         /* relative to the browser window */
+    right: 10px;
+    bottom: 10px;
+    background: crimson;
+    color: white;
+    padding: 8px;
+    z-index: 100;
+}
+
+.sticky {
+    position: sticky;        /* relative until scrolled to top:0, then fixed */
+    top: 0;
+    background: #333;
+    color: #fff;
+    padding: 8px;
+    z-index: 50;
+}
+
+.stack { position: relative; height: 160px; }
+.layer { position: absolute; width: 140px; height: 90px; padding: 6px; color: #fff; }
+.one   { background: #c33; top: 0;    left: 0;    z-index: 1; }
+.two   { background: #3a3; top: 30px; left: 50px; z-index: 3; }   /* on top */
+.three { background: #33c; top: 60px; left: 100px; z-index: 2; }

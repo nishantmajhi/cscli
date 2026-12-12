@@ -1,0 +1,82 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Web Storage and JSON
+  localStorage (persists) vs sessionStorage (until the tab closes), storing
+  objects with JSON.stringify/JSON.parse, and a notes app that survives reloads.
+  Run: open in a browser; add notes, then reload the page.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>localStorage Notes</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; max-width: 600px; }
+        .note { background: #fff8c4; padding: 8px; margin: 6px 0; display: flex; justify-content: space-between; }
+        small { color: #777; }
+    </style>
+</head>
+<body>
+    <h1>Notes (saved in localStorage)</h1>
+    <input id="text" placeholder="Write a note" size="40">
+    <button onclick="addNote()">Save</button>
+    <button onclick="clearAll()">Clear all</button>
+    <div id="notes"></div>
+
+    <h2>sessionStorage visit counter</h2>
+    <p id="visits"></p>
+    <h2>localStorage visit counter</h2>
+    <p id="lvisits"></p>
+
+    <script>
+        const KEY = "wt_notes";
+
+        // localStorage stores only strings, so objects are converted with JSON
+        function loadNotes() { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+        function saveNotes(notes) { localStorage.setItem(KEY, JSON.stringify(notes)); }
+
+        function render() {
+            const box = document.getElementById("notes");
+            box.innerHTML = "";
+            loadNotes().forEach((n, i) => {
+                const div = document.createElement("div");
+                div.className = "note";
+                const span = document.createElement("span");
+                span.textContent = n.text + " ";
+                const when = document.createElement("small");
+                when.textContent = new Date(n.created).toLocaleString();
+                span.appendChild(when);
+                const del = document.createElement("button");
+                del.textContent = "x";
+                del.onclick = () => { const all = loadNotes(); all.splice(i, 1); saveNotes(all); render(); };
+                div.append(span, del);
+                box.appendChild(div);
+            });
+        }
+
+        function addNote() {
+            const t = document.getElementById("text");
+            if (!t.value.trim()) return;
+            const notes = loadNotes();
+            notes.push({ text: t.value.trim(), created: Date.now() });
+            saveNotes(notes);
+            t.value = "";
+            render();
+        }
+
+        function clearAll() { localStorage.removeItem(KEY); render(); }   // localStorage.clear() removes everything
+
+        // sessionStorage resets when the tab is closed; localStorage does not
+        const s = Number(sessionStorage.getItem("visits") || 0) + 1;
+        sessionStorage.setItem("visits", s);
+        document.getElementById("visits").textContent = "This tab has loaded the page " + s + " time(s).";
+        const l = Number(localStorage.getItem("wt_visits") || 0) + 1;
+        localStorage.setItem("wt_visits", l);
+        document.getElementById("lvisits").textContent = "This browser has loaded the page " + l + " time(s).";
+
+        // The storage event fires in OTHER tabs when localStorage changes
+        window.addEventListener("storage", e => { if (e.key === KEY) render(); });
+        render();
+    </script>
+</body>
+</html>

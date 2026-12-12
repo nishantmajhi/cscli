@@ -1,0 +1,75 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 2: Hyper Text Markup Language - HTML5 semantic elements
+  A blog-style page layout built with header, nav, main, section, article,
+  aside, figure/figcaption, time, details/summary and footer.
+  Run: open this file in a web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Semantic Elements</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; }
+        header, nav, main, aside, footer { padding: 10px; }
+        header { background: #234; color: #fff; }
+        nav { background: #ddd; }
+        nav a { margin-right: 15px; }
+        .layout { display: flex; }
+        main { flex: 3; }
+        aside { flex: 1; background: #f5f5dc; }
+        article { border-bottom: 1px dashed #999; margin-bottom: 10px; }
+        footer { background: #234; color: #fff; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>                    <!-- introductory content / site banner -->
+        <h1>My Tech Blog</h1>
+        <p>Notes on Web Technology</p>
+    </header>
+
+    <nav>                       <!-- major navigation links -->
+        <a href="#">Home</a><a href="#">HTML</a><a href="#">CSS</a><a href="#">JavaScript</a>
+    </nav>
+
+    <div class="layout">
+        <main>                  <!-- the dominant content of the page (only one per page) -->
+            <section>           <!-- a thematic group of content, normally with a heading -->
+                <h2>Latest Posts</h2>
+
+                <article>       <!-- self-contained content that makes sense on its own -->
+                    <header>
+                        <h3>Why semantic HTML?</h3>
+                        <p>Posted on <time datetime="2026-12-01">1 December 2026</time></p>
+                    </header>
+                    <p>Semantic elements describe their meaning to both the browser and the developer,
+                       which helps accessibility and search engines.</p>
+                    <figure>    <!-- self-contained figure with a caption -->
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='80'%3E%3Crect width='220' height='80' fill='%23cde'/%3E%3Ctext x='20' y='45'%3Eheader / main / footer%3C/text%3E%3C/svg%3E"
+                             alt="Diagram of page regions" width="220" height="80">
+                        <figcaption>Fig 1: Regions of a page</figcaption>
+                    </figure>
+                </article>
+
+                <article>
+                    <h3>Details and summary</h3>
+                    <details>
+                        <summary>Click to expand</summary>
+                        <p>Hidden content revealed without any JavaScript.</p>
+                    </details>
+                </article>
+            </section>
+        </main>
+
+        <aside>                 <!-- content indirectly related to the main content -->
+            <h3>About</h3>
+            <p>A sidebar for related links or ads.</p>
+        </aside>
+    </div>
+
+    <footer>                    <!-- footer of the page or section -->
+        <p>&copy; 2026 My Tech Blog. <a href="mailto:me@example.com" style="color:#9cf">Contact</a></p>
+    </footer>
+</body>
+</html>

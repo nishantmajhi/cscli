@@ -1,0 +1,69 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Handling cookies
+  Create, read, update and delete cookies with document.cookie, using
+  expires/max-age, path and SameSite, plus a "remember my name" greeting.
+  Run: cookies may be blocked for file:// pages in some browsers, so serve the folder:
+       php -S localhost:8000 -t ..   then open http://localhost:8000/html/wt_cookies.html
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Cookies</title>
+</head>
+<body>
+    <h1 id="greet">Cookies</h1>
+    <p>
+        Name <input id="cname" value="username">
+        Value <input id="cvalue" value="Ram">
+        Days <input id="cdays" type="number" value="7" style="width:50px">
+    </p>
+    <button onclick="save()">Set cookie</button>
+    <button onclick="show()">Read cookie</button>
+    <button onclick="removeCookie()">Delete cookie</button>
+    <button onclick="listAll()">List all cookies</button>
+    <pre id="out"></pre>
+
+    <script>
+        // document.cookie = "name=value; expires=...; path=/"  ADDS or UPDATES one cookie
+        function setCookie(name, value, days) {
+            const d = new Date();
+            d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+            document.cookie = encodeURIComponent(name) + "=" + encodeURIComponent(value) +
+                "; expires=" + d.toUTCString() + "; path=/; SameSite=Lax";
+        }
+
+        // Reading document.cookie returns ALL cookies as "a=1; b=2; c=3"
+        function getCookie(name) {
+            const key = encodeURIComponent(name) + "=";
+            for (let part of document.cookie.split(";")) {
+                part = part.trim();
+                if (part.startsWith(key)) return decodeURIComponent(part.substring(key.length));
+            }
+            return null;
+        }
+
+        // Deleting = setting an expiry date in the past
+        function deleteCookie(name) {
+            document.cookie = encodeURIComponent(name) + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        }
+
+        const $ = id => document.getElementById(id);
+        function save() {
+            setCookie($("cname").value, $("cvalue").value, Number($("cdays").value));
+            $("out").textContent = "Cookie saved. Reload the page to see the greeting.";
+        }
+        function show() {
+            const v = getCookie($("cname").value);
+            $("out").textContent = v === null ? "Cookie not found" : $("cname").value + " = " + v;
+        }
+        function removeCookie() { deleteCookie($("cname").value); $("out").textContent = "Cookie deleted"; }
+        function listAll() { $("out").textContent = document.cookie || "(no cookies)"; }
+
+        // On load: greet a returning visitor
+        const user = getCookie("username");
+        if (user) $("greet").textContent = "Welcome back, " + user + "!";
+    </script>
+</body>
+</html>

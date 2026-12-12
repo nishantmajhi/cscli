@@ -1,0 +1,117 @@
+<!--
+  Course: CSC329 Web Technology
+  Unit 4: Client Side Scripting with JavaScript - Built-in objects: Window (BOM)
+  The browser object model: window size and scrolling, window.open/close, location
+  (URL parts, reload, redirect), history (back/forward), navigator (browser, language,
+  online), screen, and document properties. Every value is shown in a table.
+  Run: open in a browser (allow pop-ups for the "Open window" button).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Window Object</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; margin-bottom: 12px; }
+        td, th { border: 1px solid #aaa; padding: 3px 8px; text-align: left; }
+        th { background: #eef; width: 230px; }
+        button { margin: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Window, Location, History, Navigator, Screen</h1>
+    <div id="tables"></div>
+
+    <h2>Actions</h2>
+    <button id="openBtn">Open a small window</button>
+    <button id="closeBtn">Close it</button>
+    <button id="scrollBtn">window.scrollTo(bottom)</button>
+    <button id="hashBtn">location.hash = "#actions"</button>
+    <button id="reloadBtn">location.reload()</button>
+    <button onclick="history.back()">history.back()</button>
+    <button onclick="history.forward()">history.forward()</button>
+    <button id="goBtn">location.assign(...) to example.com</button>
+    <button onclick="window.print()">window.print()</button>
+    <p id="actions">Resize the window: the size row updates (resize event).</p>
+    <div style="height: 600px"></div>
+
+    <script>
+        // window is the global object: global variables and functions become its properties
+        var globalVar = "I am window.globalVar";
+
+        function row(name, value) {
+            return `<tr><th>${name}</th><td>${String(value).replace(/</g, "&lt;")}</td></tr>`;
+        }
+
+        function render() {
+            const groups = {
+                "window": [
+                    ["innerWidth x innerHeight", `${window.innerWidth} x ${window.innerHeight}`],
+                    ["outerWidth x outerHeight", `${window.outerWidth} x ${window.outerHeight}`],
+                    ["scrollX / scrollY", `${Math.round(window.scrollX)} / ${Math.round(window.scrollY)}`],
+                    ["window.globalVar", window.globalVar],
+                    ["window === self === globalThis", window === self && self === globalThis],
+                    ["devicePixelRatio", window.devicePixelRatio],
+                ],
+                "location (the URL)": [
+                    ["href", location.href],
+                    ["protocol", location.protocol],
+                    ["host / hostname / port", `${location.host} / ${location.hostname} / ${location.port || "(default)"}`],
+                    ["pathname", location.pathname],
+                    ["search (query string)", location.search || "(none) - try adding ?name=Ram"],
+                    ["hash", location.hash || "(none)"],
+                    ["URLSearchParams get('name')", new URLSearchParams(location.search).get("name") ?? "(none)"],
+                ],
+                "history": [["history.length", history.length]],
+                "navigator (the browser)": [
+                    ["userAgent", navigator.userAgent],
+                    ["language / languages", `${navigator.language} / ${navigator.languages.join(", ")}`],
+                    ["onLine", navigator.onLine],
+                    ["cookieEnabled", navigator.cookieEnabled],
+                    ["hardwareConcurrency (CPU cores)", navigator.hardwareConcurrency],
+                ],
+                "screen": [
+                    ["width x height", `${screen.width} x ${screen.height}`],
+                    ["availWidth x availHeight", `${screen.availWidth} x ${screen.availHeight}`],
+                    ["colorDepth", screen.colorDepth],
+                ],
+                "document": [
+                    ["title", document.title],
+                    ["URL", document.URL],
+                    ["lastModified", document.lastModified],
+                    ["readyState", document.readyState],
+                    ["characterSet", document.characterSet],
+                ],
+            };
+            let html = "";
+            for (const [title, rows] of Object.entries(groups)) {
+                html += `<h2>${title}</h2><table>${rows.map(r => row(r[0], r[1])).join("")}</table>`;
+            }
+            document.getElementById("tables").innerHTML = html;
+        }
+
+        let popup = null;
+        document.getElementById("openBtn").onclick = () => {
+            // window.open(url, name, features) returns a reference to the new window
+            popup = window.open("", "demo", "width=320,height=200,left=100,top=100");
+            if (!popup) { alert("Pop-up blocked by the browser"); return; }
+            popup.document.write("<h3>Hello from a new window</h3><p>Opened by window.open()</p>");
+        };
+        document.getElementById("closeBtn").onclick = () => { if (popup && !popup.closed) popup.close(); };
+        document.getElementById("scrollBtn").onclick = () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        document.getElementById("hashBtn").onclick = () => { location.hash = "#actions"; render(); };
+        document.getElementById("reloadBtn").onclick = () => location.reload();
+        document.getElementById("goBtn").onclick = () => {
+            if (confirm("Leave this page for https://example.com ?")) location.assign("https://example.com");
+        };
+
+        window.addEventListener("load", render);
+        window.addEventListener("resize", render);
+        window.addEventListener("scroll", () => document.title = "scrollY = " + Math.round(scrollY));
+        window.addEventListener("online", render);
+        window.addEventListener("offline", render);
+    </script>
+</body>
+</html>

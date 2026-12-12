@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Course: CSC329 Web Technology
+  Unit 5: AJAX and XML - Introduction to XML and its application (RSS 2.0 feed)
+  A real-world XML vocabulary: news feed readers download files like this to
+  show the latest items of a site. Parsed by ../php/wt_xml_simplexml.php.
+  Check: xmllint -noout wt_rss_feed.xml
+-->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>CSIT Notice Board</title>
+        <link>https://example.com/notices</link>
+        <description>Latest notices for BSc CSIT students</description>
+        <language>en-us</language>
+        <atom:link href="https://example.com/notices/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title>Fifth semester exam routine published</title>
+            <link>https://example.com/notices/101</link>
+            <description>The routine for the fifth semester board exam is now available.</description>
+            <pubDate>Sat, 05 Dec 2026 09:00:00 +0545</pubDate>
+            <guid>https://example.com/notices/101</guid>
+        </item>
+        <item>
+            <title>Web Technology project submission</title>
+            <link>https://example.com/notices/100</link>
+            <description><![CDATA[Submit your <b>project</b> before the deadline.]]></description>
+            <pubDate>Mon, 30 Nov 2026 10:30:00 +0545</pubDate>
+            <guid>https://example.com/notices/100</guid>
+        </item>
+    </channel>
+</rss>
