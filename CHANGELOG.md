@@ -43,39 +43,29 @@
 
 ## 2.0.0 - 2026-12-05
 
-The PHP projects `cscli-api` (the server) and `cscli` (the client) are now
-one Haskell project and one executable. The client's version continues from
-the PHP client's 1.0.0. The bump to 2 is because its command-line interface
-changed, as listed below.
+One Haskell project and one executable: `cscli serve` runs the API, and the
+other commands are its client.
 
-### The server (`cscli serve`, formerly `cscli-api`)
-
-Unchanged:
+### The server (`cscli serve`)
 
 - The routes: `/`, `/api`, `/languages`, `/list/{language}`, `/view/{program}`,
   `/view/{language}/{program}`.
-- The status codes, the message and hint of every error, and the welcome and
-  reference texts.
+- An error message and a hint for every failure, and welcome and reference
+  texts.
 - Plain text by default and JSON for `Accept: application/json`.
 - `X-Cscli-Language`, `ETag` (the SHA-256 of the body), `Cache-Control:
   public, max-age=300`, and `If-None-Match` with weak comparison, lists and
   `*`.
 - Percent-decoding after the split, and `+` read as a plus sign.
 - The allowlist rule: no path is built from a caller's name.
-- The 1 MiB limit, checked before reading, and dotfiles never listed.
-
-Changed:
-
-- Run with `cscli serve` instead of `php -S localhost:6300 index.php`.
-  `--port`, `--host` and `--root`, or `CSCLI_PORT`, `CSCLI_HOST` and
+- A 1 MiB limit, checked before reading, and dotfiles never listed.
+- `--port`, `--host` and `--root`, or `CSCLI_PORT`, `CSCLI_HOST` and
   `CSCLI_ROOT`.
 - The example programs are compiled into the executable. `--root DIR` serves
-  a directory instead, and picks up changes without a restart, as the PHP
-  server did.
+  a directory instead, and picks up changes without a restart.
 - Methods other than `GET` and `HEAD` get `405 Method Not Allowed` with an
-  `Allow` header. PHP's built-in server answered them as if they were `GET`.
+  `Allow` header.
 - Responses carry `Content-Length`.
-- JSON no longer escapes `/` as `\/`. It decodes to the same value.
 - `--verbose` logs one line per request to stderr.
 
 ### The client (`cscli`)
@@ -84,28 +74,28 @@ Following [clig.dev](https://clig.dev):
 
 - On a terminal, `languages` and `programs` print a bold heading and indented
   names. When stdout is not a terminal they print one name per line, with no
-  heading. `--plain` forces that form on a terminal. `--json` is unchanged.
+  heading. `--plain` forces that form on a terminal. `--json` prints JSON.
 - Confirmations ("Saved ..."), notes ("No programs found ...") and
   next-step suggestions go to stderr, not stdout.
-- `-n` / `--no-interaction` is now `--no-input`. `-f` / `--force`
-  overwrites without asking. Without a terminal to ask on, an existing file
-  is refused with a message pointing at `--force`. `-q` no longer implies
-  `-n`.
-- `--silent` is gone. Use `-q` and redirect stderr.
-- Symfony's `-v`/`-vv`/`-vvv`, `--ansi`, `--no-ansi` and `-V` are gone.
-  `--verbose`, `--no-color` and `--version` replace them. `NO_COLOR`,
-  `CSCLI_NO_COLOR` and `TERM=dumb` turn colour off.
+- `--no-input` never prompts. `-f` / `--force` overwrites without asking.
+  Without a terminal to ask on, an existing file is refused with a message
+  pointing at `--force`. `-q` hides the chatter on stderr.
+- `--verbose`, `--no-color` and `--version`. `NO_COLOR`, `CSCLI_NO_COLOR` and
+  `TERM=dumb` turn colour off.
 - Exit status: 2 for usage errors, 3 for an unknown language or program, 4
   when the API cannot be reached or times out, 130 for Ctrl-C. 1 for
   everything else.
 - A bare `cscli` prints short help on stderr and exits 2.
-- New: `--api-url` (over `CSCLI_API_URL`), `--timeout` / `CSCLI_TIMEOUT`,
-  `view --json`, `view -o -` for stdout, `view --no-pager`.
+- `--api-url` (over `CSCLI_API_URL`, where an empty value means the default),
+  `--timeout` / `CSCLI_TIMEOUT`, `view --json`, `view -o -` for stdout,
+  `view --no-pager`.
 - `view` pages through `CSCLI_PAGER`, `PAGER` or `less -FIRX` when stdout is
-  a terminal. Piped or redirected, it is byte for byte as before.
+  a terminal. Piped or redirected, it is the program byte for byte.
+- `view -l` / `--language` picks the language, where an empty value means
+  none. Names that are only dots are sent encoded.
 - `view --output` writes atomically, through a temporary file and a rename.
-- Errors for an unknown language or program suggest close names. A mistyped
-  command suggests the right one.
+- Errors go to stderr. Errors for an unknown language or program suggest close
+  names. A mistyped command suggests the right one.
 - A request that takes more than a quarter of a second shows a progress line
   on a terminal.
 - Global flags work before or after the command.
@@ -113,7 +103,3 @@ Following [clig.dev](https://clig.dev):
   completion comes from `--bash-completion-script`,
   `--zsh-completion-script` and `--fish-completion-script`.
 - There is a man page in `man/cscli.1`.
-
-Kept from 1.0.0: `CSCLI_API_URL`, where an empty value means the default.
-`view -l` / `--language`, where an empty value means none. Names that are only
-dots are sent encoded. `view` output is byte for byte. Errors go to stderr.

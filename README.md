@@ -12,12 +12,6 @@ cscli programs php                             # factorial.php, ...
 cscli view factorial.php > factorial.php       # an exact copy
 ```
 
-This is one Haskell project, and it replaces two PHP projects:
-[`cscli-api`](https://github.com/nishantmajhi/cscli-api) (the server) and
-[`cscli`](https://github.com/nishantmajhi/cscli) (the client). See
-[Coming from the PHP projects](#coming-from-the-php-projects) for what
-changed.
-
 ## Installing
 
 You need GHC 9.4 or later and cabal-install 3.8 or later
@@ -304,37 +298,6 @@ cabal test
 | `ClientSpec` | every request the client makes, and every way one can fail |
 | `CliSpec` | each command in-process, with terminals that are and are not TTYs: colour, `--plain`, `--json`, `-q`, prompts, `--force`, `--no-input`, exit codes, help |
 | `ExecutableSpec` | the built `cscli` as real processes: `serve` in one, the client in others, Ctrl-C included |
-
-## Coming from the PHP projects
-
-The HTTP API behaves the same. The routes, status codes, messages, headers,
-caching and content negotiation are unchanged. The one addition is that
-methods other than `GET` and `HEAD` now get a `405`. Any client of the old
-API works against `cscli serve`, and the new client works against the old
-API.
-
-The command-line client changed where clig.dev asked it to. The details are
-in [CHANGELOG.md](CHANGELOG.md). In short:
-
-| PHP `cscli` | Haskell `cscli` |
-| --- | --- |
-| `php -S localhost:6300 index.php` in `cscli-api` | `cscli serve` |
-| PHP 8.2 and Composer | one executable |
-| lists always had a heading | heading on a terminal, one name per line when piped (`--plain` forces the latter) |
-| `[OK] Saved to x` on stdout | `Saved x (lang) to x.` on stderr |
-| `-n` / `--no-interaction` | `--no-input` (`-n` conventionally means dry run) |
-| `-q` implied "do not overwrite" | `-q` only hides chatter; overwriting needs a terminal to ask on, or `--force` |
-| no way to overwrite from a script | `-f` / `--force` |
-| `--silent` | removed: use `-q` with `2>/dev/null` |
-| `-v`, `-vv`, `-vvv` | `--verbose` (`-v` is ambiguous between verbose and version) |
-| `--ansi` / `--no-ansi` | colour follows the terminal; `--no-color`, `NO_COLOR` |
-| exit 1 for every failure | 1, 2, 3, 4 and 130, as above |
-| `cscli` alone listed the commands, exit 0 | short help on stderr, exit 2 |
-| | `--api-url`, `--timeout`, `--plain`, `--no-pager`, `view --json`, `-o -` |
-| | suggestions for mistyped names |
-
-The example programs moved from `cscli-api/src/` to `programs/`, unchanged,
-and many more were added (see [The programs](#the-programs)).
 
 ## Licence
 

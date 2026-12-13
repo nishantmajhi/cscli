@@ -5,17 +5,14 @@ last session stopped. Read it all before starting.
 
 ## What the project owner asked for
 
-1. Migrate the PHP projects `cscli-api` (server) and `cscli` (client) into
-   one Haskell project named cscli, with a terminal UI that follows
-   <https://clig.dev/>. **Done** (see README.md and CHANGELOG.md).
-2. Using the BSc CSIT syllabus 2079 (`BSc-CSIT-Syllabus-2079.pdf` here, text
-   in `syllabus.txt`, lab sections only in `syllabus-labs.txt`), "write all
-   the possible programs that a student might need to see when following the
-   syllabus", one folder per language under `programs/`, creating folders as
-   needed. Cover all languages and all possible programs. Where the syllabus
-   offers a choice such as "C or Fortran" for Numerical Method, choose the
-   language that does **not** already have its own course (so Fortran, not
-   C). **Done**: see the status table below.
+Using the BSc CSIT syllabus 2079 (`BSc-CSIT-Syllabus-2079.pdf` here, text in
+`syllabus.txt`, lab sections only in `syllabus-labs.txt`), "write all the
+possible programs that a student might need to see when following the
+syllabus", one folder per language under `programs/`, creating folders as
+needed. Cover all languages and all possible programs. Where the syllabus
+offers a choice such as "C or Fortran" for Numerical Method, choose the
+language that does **not** already have its own course (so Fortran, not C).
+**Done**: see the status table below.
 
 How the owner wants the work run:
 

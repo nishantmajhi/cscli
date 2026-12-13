@@ -54,7 +54,7 @@ writeTree root files =
 -- > root/src/.git/config     a hidden directory, never a language
 -- > root/src/empty/          a language with nothing in it
 withApiTree :: (FilePath -> IO a) -> IO a
-withApiTree action = withSystemTempDirectory "cscli-api" $ \root -> do
+withApiTree action = withSystemTempDirectory "cscli-tree" $ \root -> do
   writeTree
     root
     [ ("secret.txt", "top secret\n")
@@ -71,7 +71,7 @@ withApiTree action = withSystemTempDirectory "cscli-api" $ \root -> do
   action (root </> "src")
 
 -- | Source that a console formatter would rewrite if it were ever passed
--- through one. The PHP client did exactly that.
+-- through one.
 markupSource :: B.ByteString
 markupSource = "A <info>x</info> </> y \\< z\nif (a<b && c>d) {}\n\ESC[31mnot red\ESC[0m"
 

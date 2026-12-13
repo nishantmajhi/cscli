@@ -7,9 +7,6 @@ description:
   hands back source code from a tree of example programs, one directory per
   language. @cscli languages@, @cscli programs@ and @cscli view@ are the
   command-line client for that API.
-  .
-  This package replaces two earlier PHP projects, @cscli-api@ (the server)
-  and @cscli@ (the client). See README.md for what changed.
 license:            LicenseRef-PersonalUse
 license-file:       LICENSE
 author:             Manish Majhi

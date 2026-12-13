@@ -1,9 +1,8 @@
 -- | The tree of programs: which languages exist, which programs are in each,
 -- and what is in a given program.
 --
--- Every name a catalog is asked about arrived in a URL. The one rule, carried
--- over unchanged from the PHP @Catalog@ class, is that no filesystem path is
--- ever built out of a caller's name. A name is looked up in a directory
+-- Every name a catalog is asked about arrived in a URL. The one rule is that
+-- no filesystem path is ever built out of a caller's name. A name is looked up in a directory
 -- listing the catalog read itself, and the path is built from the listing's
 -- own entry. There is no check for @..@, no canonicalisation and no list of
 -- forbidden characters: those all try to describe the set of bad names, and
@@ -97,7 +96,7 @@ isHidden name = B.null name || B.head name == 0x2E
 -- | The programs under a directory on disk, one subdirectory per language.
 --
 -- Nothing is cached: adding a directory or a file shows up on the next
--- request, as it did in PHP.
+-- request.
 directoryCatalog :: FilePath -> Catalog
 directoryCatalog root =
   Catalog
